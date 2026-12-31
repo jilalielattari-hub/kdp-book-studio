@@ -1,4 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KDP Book Studio</title><meta name="theme-color" content="#00c0b8">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png?v=10">
@@ -38,7 +40,7 @@ figure.pg{margin:0}
 </section>
 
 <section id="score"><div class="card">
-<label data-i="nicheL"></label><input id="sNiche" placeholder="dinosaurs coloring book kids">
+<label data-i="nicheL"></label><input id="sNiche" maxlength="120" autocomplete="off" placeholder="dinosaurs coloring book kids">
 <label><span data-i="demand"></span> <span id="vD">7</span>/10</label><input type="range" id="sDemand" min="1" max="10" value="7">
 <label><span data-i="comp"></span> <span id="vC">5</span>/10</label><input type="range" id="sComp" min="1" max="10" value="5">
 <label><span data-i="season"></span> <span id="vS">6</span>/10</label><input type="range" id="sSeason" min="1" max="10" value="6">
@@ -47,7 +49,7 @@ figure.pg{margin:0}
 <button class="btn" onclick="calcScore()" data-i="calc"></button>
 <div id="scoreOut" aria-live="polite"></div></div>
 <div class="card"><b data-i="compH"></b><p class="small" data-i="compNote"></p>
-<textarea id="compIn" rows="6" placeholder="Cute Dinosaurs Coloring Book for Kids $9.99&#10;Dinosaur Activity Book Ages 4-8 €8.50"></textarea>
+<textarea id="compIn" rows="6" maxlength="20000" placeholder="Cute Dinosaurs Coloring Book for Kids $9.99&#10;Dinosaur Activity Book Ages 4-8 €8.50"></textarea>
 <div class="err" id="compErr"></div>
 <button class="btn btn2" onclick="analyzeComp()" data-i="analyze"></button><div id="compOut" aria-live="polite"></div></div></section>
 
@@ -65,22 +67,22 @@ figure.pg{margin:0}
 </div></div>
 <button class="btn btn2" id="exUseBtn" onclick="useCurrentExample()"></button></div>
 <div class="card">
-<label data-i="topicL"></label><input id="bTopic" placeholder="Cute Dinosaurs">
+<label data-i="topicL"></label><input id="bTopic" maxlength="80" autocomplete="off" placeholder="Cute Dinosaurs">
 <label data-i="ageL"></label><select id="bAge"><option>3-5</option><option selected>4-8</option><option>6-10</option><option>8-12</option><option>Adults</option></select>
 <label data-i="typeL"></label><select id="bType"><option value="Coloring and Activity Book" data-i="ty1"></option><option value="Coloring Book" data-i="ty2"></option><option value="Activity Book" data-i="ty3"></option><option value="Workbook" data-i="ty4"></option></select>
 <label data-i="drawL"></label><div id="drawTypes"></div>
-<label data-i="pagesL"></label><input id="bPages" type="number" value="96" min="24" max="200">
-<label data-i="priceL"></label><input id="bPrice" type="number" value="9.99" step="0.01" min="9.99">
+<label data-i="pagesL"></label><input id="bPages" type="number" value="96" min="24" max="200" step="1" inputmode="numeric">
+<label data-i="priceL"></label><input id="bPrice" type="number" value="9.99" step="0.01" min="9.99" max="100" inputmode="decimal">
 <div class="err" id="bookErr" aria-live="polite"></div>
 <button class="btn" onclick="buildBook()" data-i="build"></button>
 <div id="bookOut" aria-live="polite"></div></div></section>
 
 <section id="library"><div class="card"><b data-i="libH"></b><p class="small" data-i="libNote"></p>
-<label data-i="libSearchL"></label><input id="libQ" placeholder="dinosaur outline">
+<label data-i="libSearchL"></label><input id="libQ" maxlength="120" autocomplete="off" placeholder="dinosaur outline">
 <button class="btn" onclick="renderLib()" data-i="libSearch"></button><div id="libOut"></div></div></section>
 
 <section id="promo"><div class="card">
-<label data-i="promoTitleL"></label><input id="pTitle" placeholder="Cute Dinosaurs Coloring and Activity Book for Kids Ages 4-8">
+<label data-i="promoTitleL"></label><input id="pTitle" maxlength="160" autocomplete="off" placeholder="Cute Dinosaurs Coloring and Activity Book for Kids Ages 4-8">
 <div class="err" id="promoErr"></div>
 <button class="btn" onclick="buildPromo()" data-i="promoBtn"></button>
 <p class="small" data-i="promoNote"></p>
@@ -88,7 +90,7 @@ figure.pg{margin:0}
 
 <section id="ai"><div class="card">
 <b data-i="aiH"></b><p class="small" data-i="aiNote"></p>
-<label data-i="aiL"></label><textarea id="aiIn" rows="4" placeholder="بغيت كتاب ديناصورات للأطفال 4-8 فيه تلوين ومتاهات، 96 صفحة بـ9.99"></textarea>
+<label data-i="aiL"></label><textarea id="aiIn" rows="4" maxlength="2000" placeholder="بغيت كتاب ديناصورات للأطفال 4-8 فيه تلوين ومتاهات، 96 صفحة بـ9.99"></textarea>
 <div id="aiChips"></div><div class="err" id="aiErr" aria-live="polite"></div>
 <button class="btn" onclick="runAI()" data-i="aiBtn"></button>
 <div id="aiOut" aria-live="polite"></div></div></section>
@@ -186,7 +188,7 @@ function renderDraw(){let sel;try{sel=new Set(JSON.parse(localStorage.getItem('k
 drawTypes.innerHTML=DRAW.map((d,i)=>`<label class="chk"><input type="checkbox" value="${i}" ${sel.has(String(i))?'checked':''} onchange="saveState()"> ${esc(lang==='ar'?d[0]:d[1])}</label>`).join('')}
 function pickedDraw(){return[...drawTypes.querySelectorAll('input:checked')].map(c=>DRAW[+c.value])}
 function renderLib(){const q=(libQ.value.trim()||bTopic.value.trim()||'dinosaur outline');
-libOut.innerHTML=LIB.map(s=>`<div class="proj"><b>${esc(s.name)}</b><p class="small">${t('license')}: ${esc(s.lic)}<br>${t('bestFor')}: ${esc(lang==='ar'?s.bestAr:s.bestEn)}</p><a href="${esc(s.url(q))}" target="_blank" rel="noopener">${t('searchIn')}: “${esc(q)}” ↗</a></div>`).join('')}
+libOut.innerHTML=LIB.map(s=>`<div class="proj"><b>${esc(s.name)}</b><p class="small">${t('license')}: ${esc(s.lic)}<br>${t('bestFor')}: ${esc(lang==='ar'?s.bestAr:s.bestEn)}</p><a href="${esc(s.url(q))}" target="_blank" rel="noopener noreferrer">${t('searchIn')}: “${esc(q)}” ↗</a></div>`).join('')}
 function show(id){if(!document.getElementById(id)||document.getElementById(id).tagName!=='SECTION')id='niches';if(id==='book')filterExamples(bTopic.value.trim()||sNiche.value.trim());document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));localStorage.setItem('kdp-tab',id);window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
@@ -195,9 +197,9 @@ function saveState(){try{localStorage.setItem('kdp-state',JSON.stringify({sNiche
 localStorage.setItem('kdp-draw',JSON.stringify([...drawTypes.querySelectorAll('input:checked')].map(c=>c.value)))}catch(e){}}
 ['sNiche','bTopic','bAge','bType','bPages','bPrice','pTitle','libQ'].forEach(id=>$(id).addEventListener('input',saveState));
 ['sNiche','bTopic'].forEach(id=>$(id).addEventListener('input',e=>filterExamples(e.target.value)));
-function restoreState(){try{const s=JSON.parse(localStorage.getItem('kdp-state')||'{}');Object.keys(s).forEach(k=>{if($(k))$(k).value=s[k]});if(!['3-5','4-8','6-10','8-12','Adults'].includes(bAge.value))bAge.value='4-8';if(![...bType.options].some(o=>o.value===bType.value))bType.selectedIndex=0;['sDemand','sComp','sSeason','sEver'].forEach(k=>{if(!(+$(k).value>=1&&+$(k).value<=10))$(k).value=5});
+function restoreState(){try{const s=JSON.parse(localStorage.getItem('kdp-state')||'{}');['sNiche','bTopic','bAge','bType','bPages','bPrice','pTitle','libQ','sDemand','sComp','sSeason','sEver'].forEach(k=>{if($(k)&&typeof s[k]==='string')$(k).value=s[k].slice(0,200)});if(!['3-5','4-8','6-10','8-12','Adults'].includes(bAge.value))bAge.value='4-8';if(![...bType.options].some(o=>o.value===bType.value))bType.selectedIndex=0;['sDemand','sComp','sSeason','sEver'].forEach(k=>{if(!(+$(k).value>=1&&+$(k).value<=10))$(k).value=5});
 [['sDemand','vD'],['sComp','vC'],['sSeason','vS'],['sEver','vE']].forEach(([a,b])=>$(b).textContent=$(a).value)}catch(e){}}
-function loadProj(){try{const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function loadProj(){try{const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,100):[]}catch(e){return[]}}
 function save(p){const a=loadProj();const key=(p.type+'|'+(p.title||p.niche||'')).toLowerCase();const i=a.findIndex(x=>(x.type+'|'+(x.title||x.niche||'')).toLowerCase()===key);
 let dup=false;if(i>=0){p.date=a[i].date;p.updated=new Date().toISOString();a.splice(i,1);dup=true}
 a.unshift(p);try{localStorage.setItem('kdp-projects',JSON.stringify(a.slice(0,100)))}catch(e){}renderProj();return dup}
@@ -209,7 +211,7 @@ const dup=save({type:'score',niche:sNiche.value.trim(),score,verdict,date:new Da
 scoreOut.innerHTML=`<div class="score">${score}/100</div><p><b>${t('est')} — ${esc(verdict)}</b></p><p class="small">${t('method')}<br>${esc(sNiche.value)}</p>${dup?`<div class="warn">${t('dup')}</div>`:''}`}
 const STOP=new Set('the a an and or for of to in on with book books kids kid children ages age coloring activity workbook fun cute'.split(' '));
 const stem=w=>w.replace(/ies$/,'y').replace(/(ses|xes|zes|ches|shes)$/,'').replace(/s$/,'');
-function analyzeComp(){compErr.textContent='';const lines=compIn.value.split('\n').map(x=>x.trim()).filter(Boolean);
+function analyzeComp(){compErr.textContent='';const lines=compIn.value.slice(0,20000).split('\n').map(x=>x.trim().slice(0,300)).filter(Boolean).slice(0,200);
 if(!lines.length){compErr.textContent=t('errComp');return}
 const freq={},prices=[];lines.forEach(l=>{const m=l.match(/([$€£]|MAD|DH)\s?(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s?([$€£]|MAD|DH)/i);
 if(m){const cur=(m[1]||m[4]).toUpperCase(),v=parseFloat((m[2]||m[3]).replace(',','.'));
@@ -309,7 +311,7 @@ function parseDesire(raw){
  const draw=drawIdx.length?drawIdx:[0,3,4,6];
  const type=draw.length===1&&draw[0]===0?'Coloring Book':/أنشطة فقط|activity only/.test(q)?'Activity Book':'Coloring and Activity Book';
  return {topic,age,pages,price,draw,type,conf,warns}}
-function runAI(){aiErr.textContent='';const raw=aiIn.value.trim();
+function runAI(){aiErr.textContent='';const raw=aiIn.value.trim().slice(0,2000);
  if(raw.length<4){aiErr.textContent=lang==='ar'?'⚠️ كتب شنو بغيتي أولاً.':'⚠️ Describe what you want first.';aiIn.focus();return}
  const p=parseDesire(raw);aiPlan=p;
  if(!p.topic){aiOut.innerHTML=`<div class="warn">${lang==='ar'?'ما فهمتش الموضوع بدقة — زيد اسم النيش (مثال: ديناصورات، بحر، مزرعة) وعاود. ما غاديش نخترع موضوع متناقض مع طلبك.':'Could not identify the topic precisely — add the niche name (e.g. dinosaurs, ocean, farm) and retry. We will not invent a mismatched topic.'}</div>`;return}
