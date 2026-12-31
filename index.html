@@ -1,0 +1,124 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KDP Book Studio</title><meta name="theme-color" content="#0b3b39">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:#071f1e;color:#eef7f5}
+header{padding:22px 18px 10px;background:linear-gradient(135deg,#0b3b39,#12665e)}h1{margin:0;font-size:28px}header p{opacity:.85;margin:6px 0}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;position:sticky;top:0;background:#071f1e;z-index:5}
+nav button{flex:0 0 auto;border:1px solid #1f6a63;background:#0d2f2d;color:#eef7f5;padding:10px 16px;border-radius:999px;font-size:15px}
+nav button.on{background:#f59e0b;color:#1a1200;border-color:#f59e0b;font-weight:700}
+main{padding:6px 14px 90px;max-width:860px;margin:auto}section{display:none}section.on{display:block}
+.card{background:#0d2f2d;border:1px solid #1c5751;border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;margin:12px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #2a7a71;background:#082422;color:#fff;font-size:16px}
+input[type=range]{padding:0}.btn{background:#f59e0b;color:#1a1200;border:0;padding:13px 20px;border-radius:14px;font-weight:800;font-size:16px;margin:12px 0;width:100%}
+.btn2{background:#12665e;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.niche{cursor:pointer}.niche b{font-size:17px}.tag{display:inline-block;background:#144a45;padding:3px 10px;border-radius:999px;font-size:12px;margin:3px}
+.score{font-size:44px;font-weight:900;color:#fbbf24}pre{white-space:pre-wrap;background:#082422;padding:14px;border-radius:14px;line-height:1.7;font-family:inherit}
+.small{opacity:.8;font-size:13px;line-height:1.7}a{color:#fbbf24}
+</style></head><body>
+<header><h1>📚 KDP Book Studio</h1><p>من فكرة النيش حتى مخطط الكتاب وفيديو الترويج — خدام بلا إنترنت، بلا حساب.</p></header>
+<nav>
+<button data-t="niches" class="on">النيشات</button><button data-t="score">نقطة الفرصة</button>
+<button data-t="book">بناء الكتاب</button><button data-t="promo">الترويج</button><button data-t="projects">مشاريعي</button>
+</nav><main>
+
+<section id="niches" class="on">
+<div class="card"><b>نيشات موسمية ودائمة</b><p class="small">النقاط تقديرية للفرز الأول، ماشي أرقام بحث رسمية من أمازون. تحقق دائماً من المنافسين الحقيقيين قبل النشر. البحث الحي على أمازون وتوليد الغلاف بالذكاء الاصطناعي كيحتاجو خادم/API — ما كاينينش فهاد النسخة المستقلة.</p></div>
+<div class="grid" id="nicheGrid"></div>
+</section>
+
+<section id="score"><div class="card">
+<label>النيش</label><input id="sNiche" placeholder="مثال: dinosaurs coloring book kids">
+<label>الطلب المتوقع <span id="vD">7</span>/10</label><input type="range" id="sDemand" min="1" max="10" value="7">
+<label>المنافسة <span id="vC">5</span>/10</label><input type="range" id="sComp" min="1" max="10" value="5">
+<label>الموسمية (قرب الموسم) <span id="vS">6</span>/10</label><input type="range" id="sSeason" min="1" max="10" value="6">
+<label>الديمومة (يتباع العام كامل) <span id="vE">7</span>/10</label><input type="range" id="sEver" min="1" max="10" value="7">
+<button class="btn" onclick="calcScore()">احسب نقطة الفرصة</button>
+<div id="scoreOut"></div></div></section>
+
+<section id="book"><div class="card">
+<label>الموضوع (بالإنجليزية للعنوان)</label><input id="bTopic" placeholder="Cute Dinosaurs">
+<label>الفئة العمرية</label><select id="bAge"><option>3-5</option><option selected>4-8</option><option>6-10</option><option>8-12</option><option>Adults</option></select>
+<label>نوع الكتاب</label><select id="bType"><option value="Coloring and Activity Book">تلوين + أنشطة (مركّب)</option><option value="Coloring Book">تلوين فقط</option><option value="Activity Book">أنشطة فقط</option><option value="Workbook">كراس تعليمي</option></select>
+<label>عدد الصفحات</label><input id="bPages" type="number" value="96" min="24" max="200">
+<label>الثمن ($)</label><input id="bPrice" type="number" value="9.99" step="0.01" min="3.99">
+<button class="btn" onclick="buildBook()">ابنِ مخطط الكتاب</button>
+<div id="bookOut"></div></div></section>
+
+<section id="promo"><div class="card">
+<label>عنوان الكتاب</label><input id="pTitle" placeholder="Cute Dinosaurs Coloring and Activity Book for Kids Ages 4-8">
+<button class="btn" onclick="buildPromo()">صاوب سكريبتات الترويج</button>
+<p class="small">بلا موسيقى: مؤثرات صوتية فقط (قلب الصفحات، قلم، pop). صوّر تقليب الصفحات بهاتفك وانشر يومياً.</p>
+<div id="promoOut"></div></div></section>
+
+<section id="projects"><div class="card"><b>مشاريعي المحفوظة (فهاد الجهاز فقط)</b><div id="projList"></div>
+<button class="btn btn2" onclick="exportAll()">تنزيل كل المشاريع (JSON)</button></div>
+<div class="card small">البيانات كتبقى فهاتفك (localStorage)، ما كتتصيفط حتى لبلاصة. <a href="privacy.html">سياسة الخصوصية</a></div></section>
+</main>
+<script>
+const NICHES=[
+["رمضان للأطفال","Ramadan Coloring and Activity Book for Kids","موسمي — انشر قبل رمضان بـ6-8 أسابيع",88],
+["ديناصورات لطيفة","Cute Dinosaurs Coloring Book Kids 4-8","دائم، طلب عالي",82],
+["حيوانات المزرعة","Farm Animals Coloring and Learn Book","دائم، تعليمي",80],
+["الفضاء والكواكب","Space Coloring and Activity Book Kids","دائم",78],
+["حيوانات البحر","Ocean Animals Coloring Book Kids","دائم",77],
+["مركبات وشاحنات","Trucks and Vehicles Coloring Book Boys","دائم",76],
+["مهن المستقبل","Jobs and Professions Coloring Book Kids","تعليمي",74],
+["الحروف والأرقام","Alphabet and Numbers Workbook Preschool","تعليمي، منافسة عالية",72],
+["المشاعر للأطفال","Feelings and Emotions Activity Book Kids","نمو سريع",75],
+["رياضة وكرة قدم","Soccer Coloring and Activity Book Kids","موسمي مع البطولات",73],
+["حديقة وخضروات","Garden and Vegetables Coloring Book Kids","ربيعي",70],
+["خرائط وبلدان","World Maps Activity Book Kids","تعليمي",69]];
+const grid=document.getElementById('nicheGrid');
+NICHES.forEach(n=>{const d=document.createElement('div');d.className='card niche';
+d.innerHTML=`<b>${n[0]}</b><div class="tag">نقطة ${n[3]}</div><p class="small">${n[1]}<br>${n[2]}</p>`;
+d.onclick=()=>{document.getElementById('sNiche').value=n[1];document.getElementById('bTopic').value=n[1].replace(/ Coloring.*| Activity.*| Workbook.*/,'');show('score')};
+grid.appendChild(d)});
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+[['sDemand','vD'],['sComp','vC'],['sSeason','vS'],['sEver','vE']].forEach(([a,b])=>{
+document.getElementById(a).oninput=e=>document.getElementById(b).textContent=e.target.value});
+function calcScore(){const d=+sDemand.value,c=+sComp.value,s=+sSeason.value,e=+sEver.value;
+const score=Math.round((d*3.5+(11-c)*3+s*1.5+e*2));
+const verdict=score>=75?'فرصة قوية — ابدأ الكتاب':score>=55?'متوسطة — ميّز الكتاب (أنشطة + تعليم) قبل البدء':'ضعيفة — بدّل النيش أو الزاوية';
+scoreOut.innerHTML=`<div class="score">${score}/100</div><p><b>${verdict}</b></p><p class="small">النيش: ${sNiche.value||'—'}</p>`;
+save({type:'score',niche:sNiche.value,score,verdict,date:new Date().toISOString()})}
+function keywords(topic,age){const t=topic.toLowerCase();
+return[`${t} coloring book kids`,`${t} activity book ages ${age}`,`coloring and activity book ${t}`,`${t} workbook preschool kids`,`fun ${t} coloring pages children`,`${t} learning book toddlers kids`,`gift ${t} book boys girls`]}
+function buildBook(){const topic=bTopic.value.trim()||'Cute Animals',age=bAge.value,type=bType.value,pages=+bPages.value,price=+bPrice.value;
+const title=`${topic} ${type} for Kids Ages ${age}`;
+const royalty=Math.max(0,(price*0.6)- (pages>40?2.15:1.85)).toFixed(2);
+const acts=['تلوين','توصيل النقاط','متاهة','عدّ ولوّن','ابحث ولوّن','تتبّع الحروف','اختلافات','قص ولصق (رسم)'];
+let outline='';for(let i=1;i<=Math.min(pages,24);i++)outline+=`صفحة ${i}: ${acts[(i-1)%acts.length]} — ${topic} #${i}\n`;
+if(pages>24)outline+=`... وكمل بنفس النمط حتى صفحة ${pages} (بدّل الوضعيات والمشاهد، بلا تكرار نفس الرسمة)\n`;
+const kw=keywords(topic,age);
+bookOut.innerHTML=`<pre><b>العنوان:</b> ${title}
+<b>الوصف:</b> Fun ${type.toLowerCase()} packed with ${pages} pages of ${topic.toLowerCase()} coloring and activities for kids ages ${age}. Big bold lines, single-sided pages, perfect gift.
+<b>الثمن:</b> $${price} — ربح تقديري لكل نسخة ≈ $${royalty} (تقدير، تحقق فحاسبة KDP)
+<b>7 كلمات خلفية:</b>\n${kw.map((k,i)=>i+1+'. '+k).join('\n')}
+<b>مخطط الصفحات:</b>\n${outline}
+<b>برومبت الغلاف:</b> cute ${topic.toLowerCase()} cartoon cover for kids coloring book, bold outlines, bright colors, big title space at top, no text, no people
+<b>برومبت صفحة:</b> black and white coloring page, cute ${topic.toLowerCase()}, thick bold outlines, white background, simple shapes for kids ages ${age}, no shading, no text</pre>
+<button class="btn btn2" onclick="download('book-plan.txt',bookOut.innerText)">تنزيل المخطط</button>`;
+pTitle.value=title;
+save({type:'book',title,pages,price,keywords:kw,date:new Date().toISOString()})}
+function buildPromo(){const t=pTitle.value.trim()||'My Coloring Book';
+promoOut.innerHTML=`<pre><b>TikTok / Shorts (20 ثانية، بلا موسيقى):</b>
+0-2s هوك: "Stop buying boring coloring books!" + قلب سريع للصفحات
+2-12s: ورّي 5 صفحات مختلفة، مؤثر قلب ورق
+12-18s: صفحة نشاط محلولة
+18-20s: الغلاف + "Link in bio — ${t}"
+<b>Pinterest:</b> صورة غلاف + 3 صفحات، عنوان: ${t}
+<b>يومياً:</b> فيديو واحد، بدّل الصفحة الأولى كل مرة، رد على التعليقات.</pre>
+<button class="btn btn2" onclick="download('promo-scripts.txt',promoOut.innerText)">تنزيل السكريبتات</button>`;
+save({type:'promo',title:t,date:new Date().toISOString()})}
+function save(p){const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');a.unshift(p);localStorage.setItem('kdp-projects',JSON.stringify(a));renderProj()}
+function renderProj(){const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');
+projList.innerHTML=a.length?a.slice(0,20).map(p=>`<p class="small">• ${p.type}: ${p.title||p.niche||''} ${p.score?'('+p.score+')':''} — ${p.date.slice(0,10)}</p>`).join(''):'<p class="small">حتى مشروع باقي.</p>'}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()}
+function exportAll(){download('kdp-projects.json',localStorage.getItem('kdp-projects')||'[]')}
+renderProj();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
