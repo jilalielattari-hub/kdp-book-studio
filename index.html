@@ -8,117 +8,328 @@ header{padding:22px 18px 10px;background:linear-gradient(135deg,#0b3b39,#12665e)
 nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;position:sticky;top:0;background:#071f1e;z-index:5}
 nav button{flex:0 0 auto;border:1px solid #1f6a63;background:#0d2f2d;color:#eef7f5;padding:10px 16px;border-radius:999px;font-size:15px}
 nav button.on{background:#f59e0b;color:#1a1200;border-color:#f59e0b;font-weight:700}
-main{padding:6px 14px 90px;max-width:860px;margin:auto}section{display:none}section.on{display:block}
+main{padding:6px 14px 120px;max-width:960px;margin:auto}section{display:none}section.on{display:block}
 .card{background:#0d2f2d;border:1px solid #1c5751;border-radius:18px;padding:16px;margin:12px 0}
 label{display:block;margin:12px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #2a7a71;background:#082422;color:#fff;font-size:16px}
-input[type=range]{padding:0}.btn{background:#f59e0b;color:#1a1200;border:0;padding:13px 20px;border-radius:14px;font-weight:800;font-size:16px;margin:12px 0;width:100%}
-.btn2{background:#12665e;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+input[type=range]{padding:0}input[type=checkbox]{width:auto}.btn{background:#f59e0b;color:#1a1200;border:0;padding:13px 20px;border-radius:14px;font-weight:800;font-size:16px;margin:12px 0;width:100%}
+.btn2{background:#12665e;color:#fff}.btnSm{width:auto;padding:8px 14px;font-size:14px;margin:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 .niche{cursor:pointer}.niche b{font-size:17px}.tag{display:inline-block;background:#144a45;padding:3px 10px;border-radius:999px;font-size:12px;margin:3px}
 .score{font-size:44px;font-weight:900;color:#fbbf24}pre{white-space:pre-wrap;background:#082422;padding:14px;border-radius:14px;line-height:1.7;font-family:inherit}
-.small{opacity:.8;font-size:13px;line-height:1.7}a{color:#fbbf24}
+.small{opacity:.85;font-size:13px;line-height:1.7}a{color:#fbbf24}.warn{background:#4a2c07;border:1px solid #f59e0b;border-radius:12px;padding:10px;margin:10px 0}.err{color:#fca5a5;font-weight:700;min-height:20px}
+.chk{display:inline-block;margin:4px 8px 4px 0;font-weight:400}.proj{border-top:1px solid #1c5751;padding:10px 0}
+
+.exWrap{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}@media(max-width:640px){.exWrap{grid-template-columns:1fr}}
+.cover3d{filter:drop-shadow(14px 18px 18px rgba(0,0,0,.45));transform:perspective(900px) rotateY(-7deg);border-radius:6px 14px 14px 6px;overflow:hidden;width:100%;max-width:320px;margin:auto}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pg{background:#fff;border-radius:12px;padding:8px;color:#123}.pg img,.cover3d img{width:100%;height:auto;display:block}
+.pg figcaption{font-size:13px;font-weight:700;text-align:center;padding:6px 2px 2px;color:#0b3b39}
+figure.pg{margin:0}
+#langBtn{float:left;background:#fff;color:#0b3b39;border:0;border-radius:999px;padding:8px 16px;font-weight:800}
 </style></head><body>
-<header><h1>📚 KDP Book Studio</h1><p>من فكرة النيش حتى مخطط الكتاب وفيديو الترويج — خدام بلا إنترنت، بلا حساب.</p></header>
+<header><button id="langBtn" onclick="toggleLang()">English</button><h1>📚 KDP Book Studio</h1><p data-i="tagline"></p></header>
 <nav>
-<button data-t="niches" class="on">النيشات</button><button data-t="score">نقطة الفرصة</button>
-<button data-t="book">بناء الكتاب</button><button data-t="promo">الترويج</button><button data-t="projects">مشاريعي</button>
+<button data-t="niches" class="on" data-i="tNiches"></button><button data-t="score" data-i="tScore"></button>
+<button data-t="book" data-i="tBook"></button><button data-t="library" data-i="tLib"></button><button data-t="promo" data-i="tPromo"></button><button data-t="projects" data-i="tProj"></button><button data-t="ai" data-i="tAI"></button>
 </nav><main>
 
 <section id="niches" class="on">
-<div class="card"><b>نيشات موسمية ودائمة</b><p class="small">النقاط تقديرية للفرز الأول، ماشي أرقام بحث رسمية من أمازون. تحقق دائماً من المنافسين الحقيقيين قبل النشر. البحث الحي على أمازون وتوليد الغلاف بالذكاء الاصطناعي كيحتاجو خادم/API — ما كاينينش فهاد النسخة المستقلة.</p></div>
+<div class="card"><b data-i="nichesH"></b><p class="small" data-i="nichesNote"></p></div>
 <div class="grid" id="nicheGrid"></div>
 </section>
 
 <section id="score"><div class="card">
-<label>النيش</label><input id="sNiche" placeholder="مثال: dinosaurs coloring book kids">
-<label>الطلب المتوقع <span id="vD">7</span>/10</label><input type="range" id="sDemand" min="1" max="10" value="7">
-<label>المنافسة <span id="vC">5</span>/10</label><input type="range" id="sComp" min="1" max="10" value="5">
-<label>الموسمية (قرب الموسم) <span id="vS">6</span>/10</label><input type="range" id="sSeason" min="1" max="10" value="6">
-<label>الديمومة (يتباع العام كامل) <span id="vE">7</span>/10</label><input type="range" id="sEver" min="1" max="10" value="7">
-<button class="btn" onclick="calcScore()">احسب نقطة الفرصة</button>
-<div id="scoreOut"></div></div></section>
+<label data-i="nicheL"></label><input id="sNiche" placeholder="dinosaurs coloring book kids">
+<label><span data-i="demand"></span> <span id="vD">7</span>/10</label><input type="range" id="sDemand" min="1" max="10" value="7">
+<label><span data-i="comp"></span> <span id="vC">5</span>/10</label><input type="range" id="sComp" min="1" max="10" value="5">
+<label><span data-i="season"></span> <span id="vS">6</span>/10</label><input type="range" id="sSeason" min="1" max="10" value="6">
+<label><span data-i="ever"></span> <span id="vE">7</span>/10</label><input type="range" id="sEver" min="1" max="10" value="7">
+<div class="err" id="scoreErr" aria-live="polite"></div>
+<button class="btn" onclick="calcScore()" data-i="calc"></button>
+<div id="scoreOut" aria-live="polite"></div></div>
+<div class="card"><b data-i="compH"></b><p class="small" data-i="compNote"></p>
+<textarea id="compIn" rows="6" placeholder="Cute Dinosaurs Coloring Book for Kids $9.99&#10;Dinosaur Activity Book Ages 4-8 €8.50"></textarea>
+<div class="err" id="compErr"></div>
+<button class="btn btn2" onclick="analyzeComp()" data-i="analyze"></button><div id="compOut" aria-live="polite"></div></div></section>
 
-<section id="book"><div class="card">
-<label>الموضوع (بالإنجليزية للعنوان)</label><input id="bTopic" placeholder="Cute Dinosaurs">
-<label>الفئة العمرية</label><select id="bAge"><option>3-5</option><option selected>4-8</option><option>6-10</option><option>8-12</option><option>Adults</option></select>
-<label>نوع الكتاب</label><select id="bType"><option value="Coloring and Activity Book">تلوين + أنشطة (مركّب)</option><option value="Coloring Book">تلوين فقط</option><option value="Activity Book">أنشطة فقط</option><option value="Workbook">كراس تعليمي</option></select>
-<label>عدد الصفحات</label><input id="bPages" type="number" value="96" min="24" max="200">
-<label>الثمن ($)</label><input id="bPrice" type="number" value="9.99" step="0.01" min="3.99">
-<button class="btn" onclick="buildBook()">ابنِ مخطط الكتاب</button>
-<div id="bookOut"></div></div></section>
+<section id="book">
+<div class="card" id="exampleBook">
+<b data-i="exH"></b><p class="small" data-i="exNote"></p><div id="exStatus" aria-live="polite"></div>
+<div class="exWrap">
+<div class="cover3d" id="exCover" data-ex="dino"><img src="assets/dino-world-cover.webp" alt="Dino World coloring and activity book cover" width="1408" height="1760" loading="eager"></div>
+<div class="pages">
+<figure class="pg" data-ex="dino"><img src="assets/dino-world-coloring-page.webp" alt="Dino World coloring page with smooth flowing outlines" width="1408" height="1760" loading="lazy"><figcaption data-i="exBold"></figcaption><button class="btn btn2 btnSm" onclick="useExample('dino')" data-i="exUseThis"></button></figure>
+<figure class="pg" data-ex="ocean"><img src="assets/ocean-animals-coloring-page.webp" alt="Ocean animals coloring page with smooth flowing outlines" width="1408" height="1760" loading="lazy"><figcaption data-i="exOcean"></figcaption><button class="btn btn2 btnSm" onclick="useExample('ocean')" data-i="exUseThis"></button></figure>
+<figure class="pg" data-ex="farm"><img src="assets/farm-animals-coloring-page.webp" alt="Farm animals coloring page with smooth flowing outlines" width="1408" height="1760" loading="lazy"><figcaption data-i="exFarm"></figcaption><button class="btn btn2 btnSm" onclick="useExample('farm')" data-i="exUseThis"></button></figure>
+<figure class="pg" data-ex="space"><img src="assets/space-planets-coloring-page.webp" alt="Space and planets coloring page with smooth flowing outlines" width="1408" height="1760" loading="lazy"><figcaption data-i="exSpace"></figcaption><button class="btn btn2 btnSm" onclick="useExample('space')" data-i="exUseThis"></button></figure>
+<figure class="pg" data-ex="mandala"><img src="assets/mandala-coloring-page.webp" alt="Mandala coloring page with smooth flowing outlines and clear details" width="1408" height="1760" loading="lazy"><figcaption data-i="exMandala"></figcaption><button class="btn btn2 btnSm" onclick="useExample('mandala')" data-i="exUseThis"></button></figure>
+</div></div>
+<button class="btn btn2" id="exUseBtn" onclick="useCurrentExample()"></button></div>
+<div class="card">
+<label data-i="topicL"></label><input id="bTopic" placeholder="Cute Dinosaurs">
+<label data-i="ageL"></label><select id="bAge"><option>3-5</option><option selected>4-8</option><option>6-10</option><option>8-12</option><option>Adults</option></select>
+<label data-i="typeL"></label><select id="bType"><option value="Coloring and Activity Book" data-i="ty1"></option><option value="Coloring Book" data-i="ty2"></option><option value="Activity Book" data-i="ty3"></option><option value="Workbook" data-i="ty4"></option></select>
+<label data-i="drawL"></label><div id="drawTypes"></div>
+<label data-i="pagesL"></label><input id="bPages" type="number" value="96" min="24" max="200">
+<label data-i="priceL"></label><input id="bPrice" type="number" value="9.99" step="0.01" min="9.99">
+<div class="err" id="bookErr" aria-live="polite"></div>
+<button class="btn" onclick="buildBook()" data-i="build"></button>
+<div id="bookOut" aria-live="polite"></div></div></section>
+
+<section id="library"><div class="card"><b data-i="libH"></b><p class="small" data-i="libNote"></p>
+<label data-i="libSearchL"></label><input id="libQ" placeholder="dinosaur outline">
+<button class="btn" onclick="renderLib()" data-i="libSearch"></button><div id="libOut"></div></div></section>
 
 <section id="promo"><div class="card">
-<label>عنوان الكتاب</label><input id="pTitle" placeholder="Cute Dinosaurs Coloring and Activity Book for Kids Ages 4-8">
-<button class="btn" onclick="buildPromo()">صاوب سكريبتات الترويج</button>
-<p class="small">بلا موسيقى: مؤثرات صوتية فقط (قلب الصفحات، قلم، pop). صوّر تقليب الصفحات بهاتفك وانشر يومياً.</p>
-<div id="promoOut"></div></div></section>
+<label data-i="promoTitleL"></label><input id="pTitle" placeholder="Cute Dinosaurs Coloring and Activity Book for Kids Ages 4-8">
+<div class="err" id="promoErr"></div>
+<button class="btn" onclick="buildPromo()" data-i="promoBtn"></button>
+<p class="small" data-i="promoNote"></p>
+<div id="promoOut" aria-live="polite"></div></div></section>
 
-<section id="projects"><div class="card"><b>مشاريعي المحفوظة (فهاد الجهاز فقط)</b><div id="projList"></div>
-<button class="btn btn2" onclick="exportAll()">تنزيل كل المشاريع (JSON)</button></div>
-<div class="card small">البيانات كتبقى فهاتفك (localStorage)، ما كتتصيفط حتى لبلاصة. <a href="privacy.html">سياسة الخصوصية</a></div></section>
+<section id="ai"><div class="card">
+<b data-i="aiH"></b><p class="small" data-i="aiNote"></p>
+<label data-i="aiL"></label><textarea id="aiIn" rows="4" placeholder="بغيت كتاب ديناصورات للأطفال 4-8 فيه تلوين ومتاهات، 96 صفحة بـ9.99"></textarea>
+<div id="aiChips"></div><div class="err" id="aiErr" aria-live="polite"></div>
+<button class="btn" onclick="runAI()" data-i="aiBtn"></button>
+<div id="aiOut" aria-live="polite"></div></div></section>
+<section id="projects"><div class="card"><b data-i="projH"></b><div id="projList"></div>
+<button class="btn btn2" onclick="exportAll()" data-i="exportBtn"></button><button class="btn btn2" onclick="clearProj()" data-i="clearBtn"></button></div>
+<div class="card small"><span data-i="privacyNote"></span> <a href="privacy.html" data-i="privacyLink"></a></div></section>
 </main>
 <script>
+const I={
+ar:{tagline:"من فكرة النيش حتى مخطط الكتاب وفيديو الترويج — خدام بلا إنترنت، بلا حساب.",tNiches:"النيشات",tScore:"نقطة الفرصة",tBook:"بناء الكتاب",tLib:"مكتبة مفتوحة",tPromo:"الترويج",tProj:"مشاريعي",tAI:"مساعد AI",aiH:"مساعد ذكي محلي — كي فهم رغبتك",aiNote:"كي فهم العربية والدارجة والإنجليزية وكيولّد مخطط كتاب مطابق لطلبك: موضوع، عمر، صفحات، ثمن، أنواع صفحات، عنوان، كلمات وبرومبتات رسم بخطوط انسيابية. خدام 100% فجهازك بلا مفتاح وبلا إرسال بيانات (محلّل نية محلي، ماشي نموذج سحابي). توليد الصور بالذكاء ما مربوطش: Pollinations شروطها كتقول تراخيص النماذج مختلفة خاص التحقق قبل التجاري، وHugging Face ما عندوش رصيد مجاني، وWebLLM كيحتاج تحميل مئات MB وWebGPU — فكنعطيوك برومبت دقيق + مكتبة CC0 بدل وعد كاذب.",aiL:"شنو بغيتي؟ كتب بحرية",aiBtn:"افهم وولّد",
+nichesH:"نيشات موسمية ودائمة",nichesNote:"النقاط تقديرية للفرز الأول (منهجية: طلب×35% + قلة منافسة×30% + موسمية×15% + ديمومة×20%، بتقديرنا اليدوي)، ماشي أرقام بحث رسمية من أمازون ولا BSR. تحقق دائماً من المنافسين الحقيقيين قبل النشر. البحث الحي وتوليد الغلاف كيحتاجو خادم/API — ما كاينينش فهاد النسخة.",
+nicheL:"النيش",demand:"الطلب المتوقع",comp:"المنافسة",season:"الموسمية (قرب الموسم)",ever:"الديمومة (يتباع العام كامل)",calc:"احسب نقطة الفرصة التقديرية",
+compH:"تحليل منافسين (لصق يدوي)",compNote:"لصق عنوان + ثمن كل منافس فسطر. كنحسبو الكلمات المتكررة (مع تجذيع بسيط: dinosaurs=dinosaur) ومتوسط الثمن بالدولار (تحويل تقريبي: €×1.08، £×1.27، MAD÷10). ماشي بيانات أمازون حية.",analyze:"حلّل المنافسين",
+topicL:"الموضوع (بالإنجليزية للعنوان — هو اللي كيحدد العنوان والكلمات والبرومبتات)",ageL:"الفئة العمرية",typeL:"نوع الكتاب",ty1:"تلوين + أنشطة (مركّب)",ty2:"تلوين فقط",ty3:"أنشطة فقط",ty4:"كراس تعليمي",drawL:"أنواع الرسم/الصفحات (ختار بزاف)",pagesL:"عدد الصفحات (24–200)",priceL:"الثمن $ (9.99 على الأقل)",build:"ابنِ مخطط الكتاب",
+libH:"مكتبة مصادر مفتوحة مجانية (أمثلة متنوعة)",libNote:"مصادر CC0/ملك عام فقط، تحققنا من تراخيصها 2026-12-31. CC0 = استعمال تجاري وتعديل بلا إذن وبلا نسبة، ولكن ما كيغطيش العلامات التجارية/الشخصيات المحمية — تجنب أي رسمة فيها شعار أو شخصية معروفة، وتأكد من صفحة كل ملف قبل الاستعمال. ما تستعملش NC (غير تجاري) ولا ND (بلا تعديل) فكتاب KDP. الروابط كتحتاج إنترنت؛ الكتالوج خدام أوفلاين.",
+libSearchL:"كلمة البحث (بالإنجليزية)",libSearch:"ابحث فالمصادر",
+promoTitleL:"عنوان الكتاب",promoBtn:"صاوب سكريبتات الترويج",promoNote:"بلا موسيقى: مؤثرات صوتية فقط (قلب الصفحات، قلم، pop). صوّر تقليب الصفحات بهاتفك وانشر يومياً.",
+projH:"مشاريعي المحفوظة (فهاد الجهاز فقط)",exportBtn:"تنزيل كل المشاريع (JSON)",clearBtn:"مسح كل المشاريع",privacyNote:"البيانات كتبقى فهاتفك (localStorage)، ما كتتصيفط حتى لبلاصة.",privacyLink:"سياسة الخصوصية",
+errNiche:"⚠️ دخل النيش أولاً.",errTopic:"⚠️ دخل الموضوع أولاً — بلا موضوع ما نقدروش نبنيو كتاب متسق.",errPages:"⚠️ عدد الصفحات خاصو يكون بين 24 و200.",errPrice:"⚠️ الثمن خاصو يكون $9.99 على الأقل.",errTitle:"⚠️ دخل عنوان الكتاب أولاً.",errComp:"⚠️ لصق سطر واحد على الأقل فيه عنوان منافس.",
+expired:"⚠️ نافذة هاد الموسم فاتت هاد العام — حضّر للعام الجاي أو بدّل النيش.",est:"نقطة تقديرية",method:"المنهجية: طلب×35% + قلة منافسة×30% + موسمية×15% + ديمومة×20% من تقديراتك أنت، ماشي بيانات أمازون.",
+exH:"مثال احترافي: Dino World — ديناصورات",exNote:"غلاف وصفحة تلوين متسقين فنفس النيش، بخطوط انسيابية وتفاصيل واضحة — هادا هو مستوى الرسم المعتمد. مثال للجودة المطلوبة، ماشي ملف طباعة جاهز.",exBold:"صفحة تلوين ديناصورات — خطوط انسيابية وتفاصيل واضحة",exOcean:"حيوانات البحر — خطوط انسيابية وتفاصيل واضحة",exFarm:"حيوانات المزرعة — خطوط انسيابية وتفاصيل واضحة",exSpace:"الفضاء والكواكب — خطوط انسيابية وتفاصيل واضحة",exMandala:"ماندالا — خطوط انسيابية وتفاصيل واضحة",exDetail:"تلوين مفصّل",exMaze:"متاهة",exDot:"توصيل النقاط 1–31",exCount:"عدّ ولوّن: شحال من بيضة؟",exUse:"استعمل هاد المثال (ديناصورات، 4–8، 96 صفحة)",exUseThis:"استعمل هاد المثال",exAll:"كل الأمثلة — ختار نيش وغادي يبقى غير المثال المطابق ليه، والمخالف كيختفي.",exMatch:"✅ مثال مطابق لنيشك: {n} — الأمثلة المخالفة مخفية وما غاديش تستعمل فالعنوان/الكلمات/البرومبتات/الغلاف.",exNone:"⚠️ ما كاين حتى مثال مطابق لـ«{topic}» باقي — ما غاديش نوريك صورة مخالفة. البرومبتات والعنوان والكلمات غادي يتبعو نيشك نتا.",exBuiltMatch:"مثال مستعمل: {n} (مطابق للموضوع)",exBuiltNone:"مثال مستعمل: حتى واحد — ما كاين مثال مطابق باقي، والبرومبتات كتتبع موضوعك بلا صورة مخالفة",del:"حذف",ren:"إعادة تسمية",open:"فتح",dup:"⚠️ مشروع بنفس الاسم موجود — حدّثناه بدل ما نكرروه.",noProj:"حتى مشروع باقي.",scoreWord:"نقطة تقديرية",searchIn:"ابحث هنا",license:"الترخيص",bestFor:"مناسب لـ"},
+en:{tagline:"From niche idea to book plan and promo video — works offline, no account.",tNiches:"Niches",tScore:"Opportunity score",tBook:"Build book",tLib:"Open library",tPromo:"Promo",tProj:"My projects",tAI:"AI assistant",aiH:"Local AI assistant — understands your request",aiNote:"Understands Arabic, Darija and English and generates a book plan matching your request: topic, age, pages, price, page types, title, keywords and smooth-outline drawing prompts. Runs 100% on your device, no key, no data sent (local intent parser, not a cloud model). AI image generation is not wired: Pollinations terms say model licences vary and must be verified before commercial use, Hugging Face has no free inference credits, and WebLLM needs a hundreds-of-MB download + WebGPU — so you get an exact prompt + CC0 library instead of a false promise.",aiL:"What do you want? Write freely",aiBtn:"Understand & generate",
+nichesH:"Seasonal & evergreen niches",nichesNote:"Scores are estimates for first sorting (method: demand×35% + low competition×30% + seasonality×15% + evergreen×20%, our manual estimates), not official Amazon search data or BSR. Always check real competitors before publishing. Live search and AI cover generation need a server/API — not in this version.",
+nicheL:"Niche",demand:"Expected demand",comp:"Competition",season:"Seasonality (season proximity)",ever:"Evergreen (sells all year)",calc:"Calculate estimated score",
+compH:"Competitor analysis (manual paste)",compNote:"Paste one competitor title + price per line. We count repeated words (simple stemming: dinosaurs=dinosaur) and average price in USD (approx: €×1.08, £×1.27, MAD÷10). Not live Amazon data.",analyze:"Analyze competitors",
+topicL:"Topic (English, for the title — drives title, keywords & prompts)",ageL:"Age range",typeL:"Book type",ty1:"Coloring + Activity (compound)",ty2:"Coloring only",ty3:"Activity only",ty4:"Workbook",drawL:"Drawing/page types (pick many)",pagesL:"Pages (24–200)",priceL:"Price $ (min 9.99)",build:"Build book plan",
+libH:"Free open-source library (varied examples)",libNote:"CC0/public-domain sources only, licenses checked 2026-12-31. CC0 = commercial use and editing without permission or attribution, but it does not cover trademarks/protected characters — avoid any image with a logo or known character, and check each file page before use. Never use NC (non-commercial) or ND (no derivatives) in a KDP book. Links need internet; the catalog works offline.",
+libSearchL:"Search term (English)",libSearch:"Search the sources",
+promoTitleL:"Book title",promoBtn:"Create promo scripts",promoNote:"No music: sound effects only (page flips, pencil, pop). Film page flips on your phone and post daily.",
+projH:"Saved projects (on this device only)",exportBtn:"Download all projects (JSON)",clearBtn:"Delete all projects",privacyNote:"Data stays on your phone (localStorage), sent nowhere.",privacyLink:"Privacy policy",
+errNiche:"⚠️ Enter the niche first.",errTopic:"⚠️ Enter the topic first — without it we cannot build a consistent book.",errPages:"⚠️ Pages must be between 24 and 200.",errPrice:"⚠️ Price must be at least $9.99.",errTitle:"⚠️ Enter the book title first.",errComp:"⚠️ Paste at least one competitor title line.",
+expired:"⚠️ This season's window has passed this year — prepare for next year or switch niche.",est:"Estimated score",method:"Method: demand×35% + low competition×30% + seasonality×15% + evergreen×20% from your own estimates, not Amazon data.",
+exH:"Professional example: Dino World — Dinosaurs",exNote:"Cover and coloring page consistent in one niche, with smooth flowing outlines and clear details — the approved drawing standard. A quality example, not a print-ready file.",exBold:"Dinosaurs coloring page — smooth flowing outlines, clear details",exOcean:"Ocean animals — smooth flowing outlines, clear details",exFarm:"Farm animals — smooth flowing outlines, clear details",exSpace:"Space & planets — smooth flowing outlines, clear details",exMandala:"Mandala — smooth flowing outlines, clear details",exDetail:"Detailed coloring",exMaze:"Maze",exDot:"Dot-to-dot 1–31",exCount:"Count & color: how many eggs?",exUse:"Use this example (Dinosaurs, 4–8, 96 pages)",exUseThis:"Use this example",exAll:"All examples — pick a niche and only the matching example stays; mismatched ones are hidden.",exMatch:"✅ Example matching your niche: {n} — mismatched examples are hidden and will not be used for title/keywords/prompts/cover.",exNone:"⚠️ No matching example for \"{topic}\" yet — we will not show a mismatched image. Prompts, title and keywords will follow your niche.",exBuiltMatch:"Example used: {n} (matches the topic)",exBuiltNone:"Example used: none — no matching example yet; prompts follow your topic with no mismatched image",del:"Delete",ren:"Rename",open:"Open",dup:"⚠️ A project with the same name exists — updated it instead of duplicating.",noProj:"No projects yet.",scoreWord:"est. score",searchIn:"Search here",license:"License",bestFor:"Best for"}};
+let lang=localStorage.getItem('kdp-lang');if(!I[lang])lang='ar';
+const t=k=>I[lang][k]||k;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+langBtn.textContent=lang==='ar'?'English':'العربية';renderNiches();renderDraw();renderLib();renderProj();filterExamples();if(typeof aiChipsRender==='function'&&document.getElementById('aiChips'))aiChipsRender()}
+function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('kdp-lang',lang);applyLang()}
+/* topic drives everything: title, keywords, prompts, library search */
 const NICHES=[
-["رمضان للأطفال","Ramadan Coloring and Activity Book for Kids","موسمي — انشر قبل رمضان بـ6-8 أسابيع",88],
-["ديناصورات لطيفة","Cute Dinosaurs Coloring Book Kids 4-8","دائم، طلب عالي",82],
-["حيوانات المزرعة","Farm Animals Coloring and Learn Book","دائم، تعليمي",80],
-["الفضاء والكواكب","Space Coloring and Activity Book Kids","دائم",78],
-["حيوانات البحر","Ocean Animals Coloring Book Kids","دائم",77],
-["مركبات وشاحنات","Trucks and Vehicles Coloring Book Boys","دائم",76],
-["مهن المستقبل","Jobs and Professions Coloring Book Kids","تعليمي",74],
-["الحروف والأرقام","Alphabet and Numbers Workbook Preschool","تعليمي، منافسة عالية",72],
-["المشاعر للأطفال","Feelings and Emotions Activity Book Kids","نمو سريع",75],
-["رياضة وكرة قدم","Soccer Coloring and Activity Book Kids","موسمي مع البطولات",73],
-["حديقة وخضروات","Garden and Vegetables Coloring Book Kids","ربيعي",70],
-["خرائط وبلدان","World Maps Activity Book Kids","تعليمي",69]];
-const grid=document.getElementById('nicheGrid');
-NICHES.forEach(n=>{const d=document.createElement('div');d.className='card niche';
-d.innerHTML=`<b>${n[0]}</b><div class="tag">نقطة ${n[3]}</div><p class="small">${n[1]}<br>${n[2]}</p>`;
-d.onclick=()=>{document.getElementById('sNiche').value=n[1];document.getElementById('bTopic').value=n[1].replace(/ Coloring.*| Activity.*| Workbook.*/,'');show('score')};
-grid.appendChild(d)});
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));window.scrollTo(0,0)}
+{ar:"رمضان للأطفال",en:"Ramadan for Kids",topic:"Ramadan",age:"4-8",noteAr:"موسمي — انشر قبل رمضان بـ6-8 أسابيع",noteEn:"Seasonal — publish 6-8 weeks before Ramadan",score:88,winEnd:[3,20]},
+{ar:"ديناصورات لطيفة",en:"Cute Dinosaurs",topic:"Cute Dinosaurs",age:"4-8",noteAr:"دائم، طلب عالي",noteEn:"Evergreen, high demand",score:82},
+{ar:"حيوانات المزرعة",en:"Farm Animals",topic:"Farm Animals",age:"3-5",noteAr:"دائم، تعليمي",noteEn:"Evergreen, educational",score:80},
+{ar:"الفضاء والكواكب",en:"Space & Planets",topic:"Space and Planets",age:"6-10",noteAr:"دائم",noteEn:"Evergreen",score:78},
+{ar:"حيوانات البحر",en:"Ocean Animals",topic:"Ocean Animals",age:"4-8",noteAr:"دائم",noteEn:"Evergreen",score:77},
+{ar:"مركبات وشاحنات",en:"Trucks & Vehicles",topic:"Trucks and Vehicles",age:"3-5",noteAr:"دائم",noteEn:"Evergreen",score:76},
+{ar:"مهن المستقبل",en:"Jobs & Professions",topic:"Jobs and Professions",age:"6-10",noteAr:"تعليمي",noteEn:"Educational",score:74},
+{ar:"الحروف والأرقام",en:"Alphabet & Numbers",topic:"Alphabet and Numbers",age:"3-5",noteAr:"تعليمي، منافسة عالية",noteEn:"Educational, high competition",score:72},
+{ar:"المشاعر للأطفال",en:"Feelings & Emotions",topic:"Feelings and Emotions",age:"4-8",noteAr:"نمو سريع",noteEn:"Growing fast",score:75},
+{ar:"رياضة وكرة قدم",en:"Soccer",topic:"Soccer",age:"6-10",noteAr:"موسمي مع البطولات",noteEn:"Seasonal with tournaments",score:73,winEnd:[7,31]},
+{ar:"حديقة وخضروات",en:"Garden & Vegetables",topic:"Garden and Vegetables",age:"4-8",noteAr:"ربيعي",noteEn:"Spring",score:70,winEnd:[5,31]},
+{ar:"خرائط وبلدان",en:"World Maps",topic:"World Maps",age:"8-12",noteAr:"تعليمي",noteEn:"Educational",score:69}];
+const DRAW=[["تلوين بخطوط عريضة","Bold-line coloring"],["تلوين مفصّل","Detailed coloring"],["ماندالا","Mandala"],["توصيل النقاط","Dot-to-dot"],["متاهات","Mazes"],["تتبّع الحروف/الأرقام","Letter/number tracing"],["عدّ ولوّن","Count & color"],["ابحث ولوّن","Find & color"],["أوجد الاختلافات","Spot the difference"],["طابق الظل","Match the shadow"],["قص ولصق","Cut & paste"],["ارسم خطوة بخطوة","Step-by-step drawing"],["أكمل الرسمة","Complete the picture"],["فن البكسل/مربعات","Pixel / grid art"],["كلمات متقاطعة أطفال","Kids word search"],["سودوكو أطفال","Kids sudoku"],["تلوين بالأرقام","Color by numbers"],["توصيل وطابق","Match & connect"]];
+const LIB=[
+{name:"Openclipart",lic:"CC0 1.0 — commercial, edit, no attribution",bestAr:"رسومات SVG قابلة للتحويل لصفحات تلوين (خطوط)",bestEn:"SVG clipart convertible to coloring-page outlines",url:q=>"https://openclipart.org/search/?query="+encodeURIComponent(q)},
+{name:"Openverse (CC0/PDM filter)",lic:"Per-file: use CC0/Public Domain Mark filter only; verify on source page",bestAr:"بحث واسع فصور ورسومات مفتوحة",bestEn:"Wide search of open images/art",url:q=>"https://openverse.org/search/image?q="+encodeURIComponent(q)+"&license=cc0,pdm"},
+{name:"Smithsonian Open Access",lic:"CC0 for items marked CC0 only — commercial, no attribution; other items restricted",bestAr:"حيوانات، طبيعة، تاريخ، علوم",bestEn:"Animals, nature, history, science",url:q=>"https://www.si.edu/search/collection-images?edan_q="+encodeURIComponent(q)},
+{name:"The Met Open Access",lic:"CC0 for Open Access-icon images only — commercial, no attribution",bestAr:"فن كلاسيكي، زخارف، حيوانات تاريخية",bestEn:"Classic art, ornaments, historic animals",url:q=>"https://www.metmuseum.org/art/collection/search?showOnly=openAccess&q="+encodeURIComponent(q)},
+{name:"Wikimedia Commons",lic:"Per-file license — pick CC0/PD/CC BY only, credit CC BY, avoid NC/ND/SA unless you comply",bestAr:"كلشي تقريباً، مع فحص كل ملف",bestEn:"Almost everything, check each file",url:q=>"https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(q)+"&title=Special:MediaSearch&type=image"}];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+function expired(n){if(!n.winEnd)return false;const now=new Date(),end=new Date(now.getFullYear(),n.winEnd[0]-1,n.winEnd[1]);return now>end}
+
+/* --- niche-example consistency: an example is only ever shown/used for its own niche --- */
+const EXAMPLES={
+dino:{topic:'Cute Dinosaurs',age:'4-8',pages:96,lib:'dinosaur outline',ar:'ديناصورات',en:'Dinosaurs',keys:['dinosaur','dino','triceratops','stegosaurus','t-rex','tyrannosaurus','ديناصور']},
+ocean:{topic:'Ocean Animals',age:'4-8',pages:96,lib:'ocean animals outline',ar:'حيوانات البحر',en:'Ocean animals',keys:['ocean','sea animal','marine','whale','turtle','octopus','shark','dolphin','بحر','محيط','حوت','سلحفاة','أخطبوط','اخطبوط','دولفين']},
+farm:{topic:'Farm Animals',age:'3-5',pages:96,lib:'farm animals outline',ar:'حيوانات المزرعة',en:'Farm animals',keys:['farm','cow','pig','chicken','barn','مزرعة','بقرة','خنزير','دجاج']},
+space:{topic:'Space and Planets',age:'6-10',pages:96,lib:'space planets outline',ar:'الفضاء والكواكب',en:'Space & planets',keys:['space','planet','rocket','astronaut','solar system','فضاء','كوكب','كواكب','صاروخ']},
+mandala:{topic:'Mandala',age:'Adults',pages:96,lib:'mandala outline',ar:'ماندالا',en:'Mandala',keys:['mandala','ماندالا']}};
+const normEx=x=>String(x||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه');
+function matchExamples(query){const q=normEx(query);if(!q.trim())return null; /* null = no niche chosen yet */
+return Object.keys(EXAMPLES).filter(id=>EXAMPLES[id].keys.some(k=>{const nk=normEx(k);
+return /^[a-z]/.test(nk)?new RegExp('(^|[^a-z])'+nk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(q):q.includes(nk)}))}
+let exQuery='';
+function filterExamples(query){if(query!==undefined)exQuery=query;
+const matches=matchExamples(exQuery);
+document.querySelectorAll('[data-ex]').forEach(el=>{
+const show=!matches||matches.includes(el.dataset.ex);
+el.style.display=show?'':'none';el.setAttribute('aria-hidden',show?'false':'true')});
+const st=$('exStatus'),btn=$('exUseBtn');
+if(!matches){st.innerHTML=`<div class="warn">${t('exAll')}</div>`;btn.style.display='none'}
+else if(matches.length){const names=matches.map(id=>lang==='ar'?EXAMPLES[id].ar:EXAMPLES[id].en).join(' + ');
+st.innerHTML=`<div class="warn">${esc(t('exMatch').replace('{n}',names))}</div>`;
+btn.style.display='';btn.textContent=t('exUseThis')+': '+names}
+else{st.innerHTML=`<div class="warn">${esc(t('exNone').replace('{topic}',exQuery.trim().slice(0,60)))}</div>`;btn.style.display='none'}
+return matches}
+function useCurrentExample(){const m=matchExamples(exQuery);if(m&&m.length)useExample(m[0])}
+function renderNiches(){$('nicheGrid').innerHTML='';NICHES.forEach(n=>{const d=document.createElement('div');d.className='card niche';
+d.innerHTML=`<b>${esc(lang==='ar'?n.ar:n.en)}</b><div class="tag">${t('scoreWord')} ${n.score}/100</div><p class="small">${esc(n.topic)} · ${esc(n.age)}<br>${esc(lang==='ar'?n.noteAr:n.noteEn)}</p>${expired(n)?`<div class="warn">${t('expired')}</div>`:''}`;
+d.onclick=()=>{sNiche.value=n.topic+' coloring book kids';bTopic.value=n.topic;bAge.value=n.age;libQ.value=n.topic.toLowerCase()+' outline';saveState();filterExamples(n.topic);show('score')};
+$('nicheGrid').appendChild(d)})}
+function renderDraw(){let sel;try{sel=new Set(JSON.parse(localStorage.getItem('kdp-draw')||'["0","3","4","6"]'))}catch(e){sel=new Set(['0','3','4','6'])}
+drawTypes.innerHTML=DRAW.map((d,i)=>`<label class="chk"><input type="checkbox" value="${i}" ${sel.has(String(i))?'checked':''} onchange="saveState()"> ${esc(lang==='ar'?d[0]:d[1])}</label>`).join('')}
+function pickedDraw(){return[...drawTypes.querySelectorAll('input:checked')].map(c=>DRAW[+c.value])}
+function renderLib(){const q=(libQ.value.trim()||bTopic.value.trim()||'dinosaur outline');
+libOut.innerHTML=LIB.map(s=>`<div class="proj"><b>${esc(s.name)}</b><p class="small">${t('license')}: ${esc(s.lic)}<br>${t('bestFor')}: ${esc(lang==='ar'?s.bestAr:s.bestEn)}</p><a href="${esc(s.url(q))}" target="_blank" rel="noopener">${t('searchIn')}: “${esc(q)}” ↗</a></div>`).join('')}
+function show(id){if(!document.getElementById(id)||document.getElementById(id).tagName!=='SECTION')id='niches';if(id==='book')filterExamples(bTopic.value.trim()||sNiche.value.trim());document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));localStorage.setItem('kdp-tab',id);window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
-[['sDemand','vD'],['sComp','vC'],['sSeason','vS'],['sEver','vE']].forEach(([a,b])=>{
-document.getElementById(a).oninput=e=>document.getElementById(b).textContent=e.target.value});
-function calcScore(){const d=+sDemand.value,c=+sComp.value,s=+sSeason.value,e=+sEver.value;
-const score=Math.round((d*3.5+(11-c)*3+s*1.5+e*2));
-const verdict=score>=75?'فرصة قوية — ابدأ الكتاب':score>=55?'متوسطة — ميّز الكتاب (أنشطة + تعليم) قبل البدء':'ضعيفة — بدّل النيش أو الزاوية';
-scoreOut.innerHTML=`<div class="score">${score}/100</div><p><b>${verdict}</b></p><p class="small">النيش: ${sNiche.value||'—'}</p>`;
-save({type:'score',niche:sNiche.value,score,verdict,date:new Date().toISOString()})}
-function keywords(topic,age){const t=topic.toLowerCase();
-return[`${t} coloring book kids`,`${t} activity book ages ${age}`,`coloring and activity book ${t}`,`${t} workbook preschool kids`,`fun ${t} coloring pages children`,`${t} learning book toddlers kids`,`gift ${t} book boys girls`]}
-function buildBook(){const topic=bTopic.value.trim()||'Cute Animals',age=bAge.value,type=bType.value,pages=+bPages.value,price=+bPrice.value;
-const title=`${topic} ${type} for Kids Ages ${age}`;
-const royalty=Math.max(0,(price*0.6)- (pages>40?2.15:1.85)).toFixed(2);
-const acts=['تلوين','توصيل النقاط','متاهة','عدّ ولوّن','ابحث ولوّن','تتبّع الحروف','اختلافات','قص ولصق (رسم)'];
-let outline='';for(let i=1;i<=Math.min(pages,24);i++)outline+=`صفحة ${i}: ${acts[(i-1)%acts.length]} — ${topic} #${i}\n`;
-if(pages>24)outline+=`... وكمل بنفس النمط حتى صفحة ${pages} (بدّل الوضعيات والمشاهد، بلا تكرار نفس الرسمة)\n`;
-const kw=keywords(topic,age);
-bookOut.innerHTML=`<pre><b>العنوان:</b> ${title}
-<b>الوصف:</b> Fun ${type.toLowerCase()} packed with ${pages} pages of ${topic.toLowerCase()} coloring and activities for kids ages ${age}. Big bold lines, single-sided pages, perfect gift.
-<b>الثمن:</b> $${price} — ربح تقديري لكل نسخة ≈ $${royalty} (تقدير، تحقق فحاسبة KDP)
-<b>7 كلمات خلفية:</b>\n${kw.map((k,i)=>i+1+'. '+k).join('\n')}
-<b>مخطط الصفحات:</b>\n${outline}
-<b>برومبت الغلاف:</b> cute ${topic.toLowerCase()} cartoon cover for kids coloring book, bold outlines, bright colors, big title space at top, no text, no people
-<b>برومبت صفحة:</b> black and white coloring page, cute ${topic.toLowerCase()}, thick bold outlines, white background, simple shapes for kids ages ${age}, no shading, no text</pre>
-<button class="btn btn2" onclick="download('book-plan.txt',bookOut.innerText)">تنزيل المخطط</button>`;
-pTitle.value=title;
-save({type:'book',title,pages,price,keywords:kw,date:new Date().toISOString()})}
-function buildPromo(){const t=pTitle.value.trim()||'My Coloring Book';
-promoOut.innerHTML=`<pre><b>TikTok / Shorts (20 ثانية، بلا موسيقى):</b>
-0-2s هوك: "Stop buying boring coloring books!" + قلب سريع للصفحات
-2-12s: ورّي 5 صفحات مختلفة، مؤثر قلب ورق
-12-18s: صفحة نشاط محلولة
-18-20s: الغلاف + "Link in bio — ${t}"
-<b>Pinterest:</b> صورة غلاف + 3 صفحات، عنوان: ${t}
-<b>يومياً:</b> فيديو واحد، بدّل الصفحة الأولى كل مرة، رد على التعليقات.</pre>
-<button class="btn btn2" onclick="download('promo-scripts.txt',promoOut.innerText)">تنزيل السكريبتات</button>`;
-save({type:'promo',title:t,date:new Date().toISOString()})}
-function save(p){const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');a.unshift(p);localStorage.setItem('kdp-projects',JSON.stringify(a));renderProj()}
-function renderProj(){const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');
-projList.innerHTML=a.length?a.slice(0,20).map(p=>`<p class="small">• ${p.type}: ${p.title||p.niche||''} ${p.score?'('+p.score+')':''} — ${p.date.slice(0,10)}</p>`).join(''):'<p class="small">حتى مشروع باقي.</p>'}
-function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()}
+[['sDemand','vD'],['sComp','vC'],['sSeason','vS'],['sEver','vE']].forEach(([a,b])=>{$(a).oninput=e=>{$(b).textContent=e.target.value;saveState()}});
+function saveState(){try{localStorage.setItem('kdp-state',JSON.stringify({sNiche:sNiche.value,bTopic:bTopic.value,bAge:bAge.value,bType:bType.value,bPages:bPages.value,bPrice:bPrice.value,pTitle:pTitle.value,libQ:libQ.value,sDemand:sDemand.value,sComp:sComp.value,sSeason:sSeason.value,sEver:sEver.value}));
+localStorage.setItem('kdp-draw',JSON.stringify([...drawTypes.querySelectorAll('input:checked')].map(c=>c.value)))}catch(e){}}
+['sNiche','bTopic','bAge','bType','bPages','bPrice','pTitle','libQ'].forEach(id=>$(id).addEventListener('input',saveState));
+['sNiche','bTopic'].forEach(id=>$(id).addEventListener('input',e=>filterExamples(e.target.value)));
+function restoreState(){try{const s=JSON.parse(localStorage.getItem('kdp-state')||'{}');Object.keys(s).forEach(k=>{if($(k))$(k).value=s[k]});if(!['3-5','4-8','6-10','8-12','Adults'].includes(bAge.value))bAge.value='4-8';if(![...bType.options].some(o=>o.value===bType.value))bType.selectedIndex=0;['sDemand','sComp','sSeason','sEver'].forEach(k=>{if(!(+$(k).value>=1&&+$(k).value<=10))$(k).value=5});
+[['sDemand','vD'],['sComp','vC'],['sSeason','vS'],['sEver','vE']].forEach(([a,b])=>$(b).textContent=$(a).value)}catch(e){}}
+function loadProj(){try{const a=JSON.parse(localStorage.getItem('kdp-projects')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function save(p){const a=loadProj();const key=(p.type+'|'+(p.title||p.niche||'')).toLowerCase();const i=a.findIndex(x=>(x.type+'|'+(x.title||x.niche||'')).toLowerCase()===key);
+let dup=false;if(i>=0){p.date=a[i].date;p.updated=new Date().toISOString();a.splice(i,1);dup=true}
+a.unshift(p);try{localStorage.setItem('kdp-projects',JSON.stringify(a.slice(0,100)))}catch(e){}renderProj();return dup}
+function calcScore(){scoreErr.textContent='';if(!sNiche.value.trim()){scoreErr.textContent=t('errNiche');sNiche.focus();return}
+const d=+sDemand.value,c=+sComp.value,s=+sSeason.value,e=+sEver.value;
+const score=Math.round(d*3.5+(11-c)*3+s*1.5+e*2);
+const verdict=score>=75?(lang==='ar'?'فرصة قوية — ابدأ الكتاب':'Strong — start the book'):score>=55?(lang==='ar'?'متوسطة — ميّز الكتاب قبل البدء':'Medium — differentiate first'):(lang==='ar'?'ضعيفة — بدّل النيش أو الزاوية':'Weak — change niche/angle');
+const dup=save({type:'score',niche:sNiche.value.trim(),score,verdict,date:new Date().toISOString()});
+scoreOut.innerHTML=`<div class="score">${score}/100</div><p><b>${t('est')} — ${esc(verdict)}</b></p><p class="small">${t('method')}<br>${esc(sNiche.value)}</p>${dup?`<div class="warn">${t('dup')}</div>`:''}`}
+const STOP=new Set('the a an and or for of to in on with book books kids kid children ages age coloring activity workbook fun cute'.split(' '));
+const stem=w=>w.replace(/ies$/,'y').replace(/(ses|xes|zes|ches|shes)$/,'').replace(/s$/,'');
+function analyzeComp(){compErr.textContent='';const lines=compIn.value.split('\n').map(x=>x.trim()).filter(Boolean);
+if(!lines.length){compErr.textContent=t('errComp');return}
+const freq={},prices=[];lines.forEach(l=>{const m=l.match(/([$€£]|MAD|DH)\s?(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s?([$€£]|MAD|DH)/i);
+if(m){const cur=(m[1]||m[4]).toUpperCase(),v=parseFloat((m[2]||m[3]).replace(',','.'));
+prices.push(cur==='€'?v*1.08:cur==='£'?v*1.27:(cur==='MAD'||cur==='DH')?v/10:v)}
+l.toLowerCase().replace(/[^a-z\s-]/g,' ').split(/\s+/).forEach(w=>{if(w.length>2&&!STOP.has(w)){const s=stem(w);freq[s]=(freq[s]||0)+1}})});
+const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,12);
+const avg=prices.length?(prices.reduce((a,b)=>a+b,0)/prices.length).toFixed(2):'—';
+compOut.innerHTML=`<pre>${lang==='ar'?'منافسون':'Competitors'}: ${lines.length} · ${lang==='ar'?'متوسط الثمن التقديري':'Avg est. price'}: $${avg} (${prices.length} ${lang==='ar'?'أثمنة مقروءة':'prices read'})
+${lang==='ar'?'كلمات متكررة (بعد التجذيع)':'Repeated words (stemmed)'}: ${top.map(([w,n])=>esc(w)+'×'+n).join(', ')||'—'}</pre>`}
+function keywords(topic,age){const tp=topic.toLowerCase();
+const raw=age==='Adults'?[`${tp} coloring book adults`,`${tp} activity book for adults`,`relaxing ${tp} coloring pages`,`${tp} stress relief coloring book`,`detailed ${tp} coloring book grown ups`,`${tp} mindfulness activity book`,`gift ${tp} coloring book adults`]
+:[`${tp} coloring book kids`,`${tp} activity book ages ${age}`,`coloring and activity book ${tp}`,`${tp} workbook preschool kids`,`fun ${tp} coloring pages children`,`${tp} learning book for kids`,`gift ${tp} book boys girls`];
+return raw.map(k=>k.slice(0,50).trim())}
+function useExample(id){const ex=EXAMPLES[id];if(!ex)return;
+bTopic.value=ex.topic;sNiche.value=ex.topic+' coloring book kids';bAge.value=ex.age;bPages.value=ex.pages;bPrice.value='9.99';libQ.value=ex.lib;
+saveState();filterExamples(ex.topic);buildBook();window.scrollTo(0,document.body.scrollHeight)}
+function buildBook(){bookErr.textContent='';const topic=bTopic.value.trim().slice(0,80);
+if(!topic){bookErr.textContent=t('errTopic');bTopic.focus();return}
+const pages=Number(bPages.value),price=Number(bPrice.value);
+if(!Number.isInteger(pages)||pages<24||pages>200){bookErr.textContent=t('errPages');bPages.focus();return}
+if(!Number.isFinite(price)||price<9.99||price>100){bookErr.textContent=t('errPrice');bPrice.focus();return}
+const age=bAge.value,type=bType.value,draw=pickedDraw().length?pickedDraw():[DRAW[0]];
+const title=age==='Adults'?`${topic} ${type} for Adults`:`${topic} ${type} for Kids Ages ${age}`;
+const royalty=Math.max(0,price*0.6-(pages>40?2.15:1.85)).toFixed(2);
+let outline='';for(let i=1;i<=Math.min(pages,24);i++){const d=draw[(i-1)%draw.length];outline+=`Page ${i}: ${d[1]} — ${topic} #${i}\n`}
+if(pages>24)outline+=`... continue rotating the same ${draw.length} page types to page ${pages} (vary poses/scenes, never repeat the same drawing)\n`;
+const kw=keywords(topic,age);libQ.value=topic.toLowerCase()+' outline';renderLib();const exMatches=filterExamples(topic)||[];
+const exLine=exMatches.length?t('exBuiltMatch').replace('{n}',exMatches.map(id=>lang==='ar'?EXAMPLES[id].ar:EXAMPLES[id].en).join(' + ')):t('exBuiltNone');
+bookOut.innerHTML=`<pre><b>Title:</b> ${esc(title)}
+<b>Description:</b> Fun ${type.toLowerCase()} packed with ${pages} pages of ${esc(topic.toLowerCase())} ${draw.map(d=>d[1].toLowerCase()).join(', ')} ${age==='Adults'?'for adults':'for kids ages '+age}. Big bold lines. Check trim, bleed and margins in KDP before upload.
+<b>Price:</b> $${price.toFixed(2)} — est. royalty/copy ≈ $${royalty} (estimate, verify in KDP calculator)
+<b>7 backend keywords:</b>\n${kw.map((k,i)=>i+1+'. '+esc(k)).join('\n')}
+<b>Page outline:</b>\n${esc(outline)}
+<b>Cover prompt:</b> cute ${esc(topic.toLowerCase())} cartoon cover, ${esc(draw[0][1].toLowerCase())} style, bold outlines, bright colors, big title space at top, no text, no people, no logos, no known characters
+<b>Page prompt:</b> black and white ${esc(draw[0][1].toLowerCase())} page, cute ${esc(topic.toLowerCase())}, thick bold outlines, white background, simple shapes ${age==='Adults'?'for adults':'for kids ages '+age}, no shading, no text, no logos
+<b>${esc(exLine)}</b>
+<b>Open library search:</b> “${esc(topic.toLowerCase())} outline” in the Open Library tab (CC0 sources only)
+<b>KDP warning:</b> original content only, no trademarks/protected characters, disclose AI content if used per KDP rules. Check trim/margins/bleed before upload.</pre>
+<button class="btn btn2" onclick="download('book-plan.txt',bookOut.innerText)">${lang==='ar'?'تنزيل المخطط':'Download plan'}</button>`;
+pTitle.value=title;saveState();
+const dup=save({type:'book',title,topic,age,pages,price,keywords:kw,draw:draw.map(d=>d[1]),date:new Date().toISOString()});
+if(dup)bookOut.innerHTML+=`<div class="warn">${t('dup')}</div>`}
+function buildPromo(){promoErr.textContent='';const ti=pTitle.value.trim().slice(0,160);
+if(!ti){promoErr.textContent=t('errTitle');pTitle.focus();return}
+promoOut.innerHTML=`<pre><b>TikTok / Shorts (20s, no music):</b>
+0-2s hook: "Stop buying boring coloring books!" + fast page flips
+2-12s: show 5 different pages, page-flip sounds
+12-18s: one solved activity page
+18-20s: cover + "Link in bio — ${esc(ti)}"
+<b>Pinterest:</b> cover + 3 pages, title: ${esc(ti)}
+<b>Daily:</b> one video, change the first page each time, reply to comments.</pre>
+<button class="btn btn2" onclick="download('promo-scripts.txt',promoOut.innerText)">${lang==='ar'?'تنزيل السكريبتات':'Download scripts'}</button>`;
+save({type:'promo',title:ti,date:new Date().toISOString()})}
+function renderProj(){const a=loadProj();projList.innerHTML=a.length?a.slice(0,30).map((p,i)=>`<div class="proj"><b>${esc(p.name||p.title||p.niche||'')}</b>
+<p class="small">${esc(p.type)}${p.score?' · '+t('est')+' '+esc(p.score)+'/100':''} · ${esc(String(p.date||'').slice(0,10))}${p.updated?' · ↻ '+esc(p.updated.slice(0,10)):''}</p>
+<button class="btn btn2 btnSm" onclick="openProj(${i})">${t('open')}</button><button class="btn btn2 btnSm" onclick="renameProj(${i})">${t('ren')}</button><button class="btn btn2 btnSm" onclick="delProj(${i})">${t('del')}</button></div>`).join(''):`<p class="small">${t('noProj')}</p>`}
+function openProj(i){const p=loadProj()[i];if(!p)return;
+if(p.topic){bTopic.value=p.topic;if(p.age)bAge.value=p.age;if(p.pages)bPages.value=p.pages;if(p.price)bPrice.value=p.price;filterExamples(p.topic);show('book')}
+else if(p.niche){sNiche.value=p.niche;filterExamples(p.niche);show('score')}else if(p.title){pTitle.value=p.title;show('promo')}saveState()}
+function renameProj(i){const a=loadProj();if(!a[i])return;const n=prompt(t('ren'),a[i].name||a[i].title||a[i].niche||'');if(n&&n.trim()){a[i].name=n.trim().slice(0,120);localStorage.setItem('kdp-projects',JSON.stringify(a));renderProj()}}
+function delProj(i){const a=loadProj();if(!a[i])return;if(confirm(t('del')+'?')){a.splice(i,1);localStorage.setItem('kdp-projects',JSON.stringify(a));renderProj()}}
+function clearProj(){if(confirm(t('clearBtn')+'?')){localStorage.removeItem('kdp-projects');renderProj()}}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function exportAll(){download('kdp-projects.json',localStorage.getItem('kdp-projects')||'[]')}
-renderProj();
+
+/* --- Local AI assistant: intent parser AR/Darija/EN, no key, no network --- */
+const AI_TOPICS=[
+['Cute Dinosaurs',['ديناصور','dinosaur','dino']],['Ocean Animals',['بحر','محيط','حوت','ocean','whale','sea animal']],
+['Farm Animals',['مزرعة','farm','بقرة','cow']],['Space and Planets',['فضاء','كواكب','صاروخ','space','planet','rocket']],
+['Mandala',['ماندالا','mandala']],['Ramadan',['رمضان','ramadan']],['Trucks and Vehicles',['شاحنات','مركبات','سيارات','truck','vehicle','car']],
+['Soccer',['كرة القدم','كورة','soccer','football']],['Alphabet and Numbers',['حروف','أرقام','alphabet','letters','numbers']],
+['Garden and Vegetables',['حديقة','خضروات','garden','vegetable']],['World Maps',['خرائط','بلدان','map','countries']],
+['Jobs and Professions',['مهن','وظائف','jobs','professions']],['Feelings and Emotions',['مشاعر','feelings','emotions']],
+['Cute Animals',['حيوانات','animals']],['Cats',['قطط','قط','cats','cat']],['Dogs',['كلاب','كلب','dogs','dog']],
+['Birds',['طيور','birds']],['Flowers',['ورود','أزهار','flowers']],['Pirates',['قراصنة','pirate']],
+['Princess-Free Castles and Knights',['قلاع','فرسان','castle','knight']],['Construction Vehicles',['حفارات','بناء','construction','excavator']]];
+const AI_DRAW=[['متاه',4],['maze',4],['توصيل النقاط',3],['dot-to-dot',3],['عدّ',6],['count',6],['ماندالا',2],['mandala',2],['اختلاف',8],['difference',8],['ظل',9],['shadow',9],['تتبع',5],['tracing',5],['قص',10],['cut and paste',10],['خطوة بخطوة',11],['step by step',11],['بكسل',13],['pixel',13],['كلمات متقاطعة',14],['word search',14],['سودوكو',15],['sudoku',15],['بالأرقام',16],['color by number',16],['مفصل',1],['detailed',1],['تلوين',0],['coloring',0],['colouring',0]];
+let aiPlan=null;
+function aiChipsRender(){const ex=lang==='ar'?['بغيت كتاب ديناصورات 4-8 تلوين ومتاهات 96 صفحة','كتاب ماندالا للكبار مفصّل 100 صفحة بـ12.99','Ocean animals coloring and count pages ages 3-5']:['Dinosaurs coloring and mazes ages 4-8, 96 pages','Mandala for adults detailed, 100 pages $12.99','بغيت كتاب حيوانات البحر تلوين وعدّ 3-5'];
+$('aiChips').innerHTML=ex.map(e=>`<button class="btn btn2 btnSm" onclick="aiIn.value=this.textContent;runAI()">${esc(e)}</button>`).join('')}
+function parseDesire(raw){
+ const q=' '+normEx(raw)+' ';const warns=[];
+ if(/christmas|كريسماس|عيد الميلاد|شجرة الميلاد/.test(q))warns.push(lang==='ar'?'حيّدنا إشارة Christmas (قاعدة ثابتة)':'Removed Christmas reference (standing rule)');
+ if(/بنت|بنات|امرأة|نساء|girl|woman|princess|أميرة/.test(q))warns.push(lang==='ar'?'حيّدنا الشخصيات النسائية (قاعدة التصميم)':'Removed female characters (design rule)');
+ let topic=null,conf=0;
+ for(const [en,keys] of AI_TOPICS){if(keys.some(k=>{const nk=normEx(k);return /^[a-z]/.test(nk)?new RegExp('(^|[^a-z])'+nk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?([^a-z]|$)').test(q):(nk.length<=3?new RegExp('(^|\\s|و|ال)'+nk+'(\\s|$)').test(q):q.includes(nk))})){topic=en;conf=95;break}}
+ if(!topic){const en=raw.match(/[A-Za-z][A-Za-z ]{2,40}/);if(en){topic=en[0].trim().replace(/\b(coloring|book|kids|ages?|pages?|for|and|the)\b/gi,'').trim();conf=60}
+ if(!topic||topic.length<3){topic='';conf=0}}
+ let age=/كبار|بالغين|adults?/.test(q)?'Adults':(q.match(/(\d)\s*[-–]\s*(\d{1,2})/)?q.match(/(\d)\s*[-–]\s*(\d{1,2})/)[1]+'-'+q.match(/(\d)\s*[-–]\s*(\d{1,2})/)[2]:'4-8');
+ if(!['3-5','4-8','6-10','8-12','Adults'].includes(age)){warns.push((lang==='ar'?'العمر ':'Age ')+age+(lang==='ar'?' قرّبناه لأقرب فئة مدعومة':' mapped to nearest supported range'));age=+age.split('-')[0]<=3?'3-5':+age.split('-')[0]<=5?'4-8':+age.split('-')[0]<=7?'6-10':'8-12'}
+ let pages=96;const pm=q.match(/(\d{1,3})\s*(صفحه|صفحات|pages?)/);if(pm)pages=+pm[1];
+ if(pages<24||pages>200){warns.push(lang==='ar'?'الصفحات خاصها 24–200، صححناها':'Pages must be 24–200, corrected');pages=Math.min(200,Math.max(24,pages))}
+ let price=9.99;const pr=q.match(/\$\s*(\d+(?:[.,]\d+)?)/)||q.match(/(\d+(?:[.,]\d+)?)\s*(\$|دولار|dollars?)/)||q.match(/ب[ـ\s]*(\d+(?:[.,]\d+))/);
+ if(pr)price=parseFloat((pr[1]).replace(',','.'));
+ if(price<9.99||price>100){warns.push(lang==='ar'?'الثمن خاصو $9.99–100':'Price must be $9.99–100');price=Math.min(100,Math.max(9.99,price))}
+ const drawIdx=[...new Set(AI_DRAW.filter(([k])=>{const nk=normEx(k);if(nk==='عد')return /(^|\s|و)عد(\s|و|$)/.test(q);return /^[a-z]/.test(nk)?new RegExp('(^|[^a-z])'+nk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(q):q.includes(nk)}).map(([,i])=>i))];
+ const draw=drawIdx.length?drawIdx:[0,3,4,6];
+ const type=draw.length===1&&draw[0]===0?'Coloring Book':/أنشطة فقط|activity only/.test(q)?'Activity Book':'Coloring and Activity Book';
+ return {topic,age,pages,price,draw,type,conf,warns}}
+function runAI(){aiErr.textContent='';const raw=aiIn.value.trim();
+ if(raw.length<4){aiErr.textContent=lang==='ar'?'⚠️ كتب شنو بغيتي أولاً.':'⚠️ Describe what you want first.';aiIn.focus();return}
+ const p=parseDesire(raw);aiPlan=p;
+ if(!p.topic){aiOut.innerHTML=`<div class="warn">${lang==='ar'?'ما فهمتش الموضوع بدقة — زيد اسم النيش (مثال: ديناصورات، بحر، مزرعة) وعاود. ما غاديش نخترع موضوع متناقض مع طلبك.':'Could not identify the topic precisely — add the niche name (e.g. dinosaurs, ocean, farm) and retry. We will not invent a mismatched topic.'}</div>`;return}
+ const title=p.age==='Adults'?`${p.topic} ${p.type} for Adults`:`${p.topic} ${p.type} for Kids Ages ${p.age}`;
+ const kw=keywords(p.topic,p.age);const drawNames=p.draw.map(i=>DRAW[i][1]);
+ const style='smooth flowing clean outlines, clear detailed shapes, polished commercial quality, no female characters, no Christmas, no logos, no known characters, no text';
+ const pagePrompts=p.draw.map(i=>`• ${DRAW[i][1]}: black and white ${DRAW[i][1].toLowerCase()} page, ${p.topic.toLowerCase()}, ${style}, white background, no shading`);
+ aiOut.innerHTML=`<pre><b>${lang==='ar'?'فهمت طلبك':'Understood'} (${p.conf}%):</b> ${esc(p.topic)} · ${esc(p.age)} · ${p.pages} ${lang==='ar'?'صفحة':'pages'} · $${p.price.toFixed(2)} · ${esc(drawNames.join(', '))}
+${p.warns.length?'<b>⚠️</b> '+esc(p.warns.join(' · '))+'\n':''}<b>Title:</b> ${esc(title)}
+<b>7 backend keywords:</b>\n${kw.map((k,i)=>i+1+'. '+esc(k)).join('\n')}
+<b>Cover prompt:</b> ${esc(p.topic.toLowerCase())} coloring book cover, ${style}, vibrant colors, big title space at top
+<b>Page prompts (exact to your request):</b>\n${esc(pagePrompts.join('\n'))}
+<b>${lang==='ar'?'المثال':'Example'}:</b> ${esc((matchExamples(p.topic)||[]).length?(lang==='ar'?'مطابق — غادي يبان غير هو':'matching — only it will show'):(lang==='ar'?'حتى مثال مطابق باقي — ما غاديش يبان رسم متناقض':'no matching example yet — no mismatched drawing will show'))}</pre>
+<button class="btn" onclick="applyAI()">${lang==='ar'?'طبّق وابنِ الكتاب':'Apply & build book'}</button>
+<button class="btn btn2" onclick="download('ai-plan.txt',aiOut.innerText)">${lang==='ar'?'تنزيل الخطة':'Download plan'}</button>`}
+function applyAI(){if(!aiPlan||!aiPlan.topic)return;const p=aiPlan;
+ bTopic.value=p.topic;sNiche.value=p.topic+' coloring book kids';bAge.value=p.age;bType.value=p.type;bPages.value=p.pages;bPrice.value=p.price.toFixed(2);libQ.value=p.topic.toLowerCase()+' outline';
+ drawTypes.querySelectorAll('input').forEach(c=>c.checked=p.draw.includes(+c.value));
+ saveState();filterExamples(p.topic);show('book');buildBook()}
+
+restoreState();exQuery=bTopic.value.trim()||sNiche.value.trim();applyLang();aiChipsRender();show(localStorage.getItem('kdp-tab')||'niches');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
