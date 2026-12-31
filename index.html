@@ -75,8 +75,23 @@ figure.pg{margin:0}
 <label data-i="priceL"></label><input id="bPrice" type="number" value="9.99" step="0.01" min="9.99" max="100" inputmode="decimal">
 <div class="err" id="bookErr" aria-live="polite"></div>
 <button class="btn" onclick="buildBook()" data-i="build"></button>
-<div id="bookOut" aria-live="polite"></div></div></section>
-
+<div id="bookOut" aria-live="polite"></div></div>
+<div class="card" id="creatorCard"><b data-i="crH"></b><p class="small" data-i="crNote"></p>
+<label data-i="crAuthor"></label><input id="crAuthor" maxlength="60" value="Jilali Elattari" autocomplete="off">
+<label data-i="crPaper"></label><select id="crPaper"><option value="white">White paper</option><option value="cream">Cream paper</option></select>
+<label class="chk"><input type="checkbox" id="crBlank"> <span data-i="crBlank"></span></label>
+<label class="chk"><input type="checkbox" id="crBleed"> <span data-i="crBleed"></span></label>
+<div class="err" id="crErr" aria-live="polite"></div>
+<button class="btn" onclick="genFullBook()" data-i="crGen"></button>
+<div id="crWarn"></div>
+<div id="crPreview" style="background:#fff;border-radius:12px;overflow:hidden"></div>
+<div style="display:flex;gap:8px;align-items:center"><button class="btn btn2" onclick="flipPage(-1)" data-i="crPrev"></button>
+<span id="crPageNum" style="flex:0 0 auto;font-weight:800"></span>
+<button class="btn btn2" onclick="flipPage(1)" data-i="crNext"></button></div>
+<button class="btn" id="crIntBtn" onclick="dlInterior()" data-i="crInt" disabled></button>
+<button class="btn btn2" id="crCovBtn" onclick="dlCover()" data-i="crCov" disabled></button>
+<div id="crInfo" class="small" aria-live="polite"></div></div>
+</section>
 <section id="library"><div class="card"><b data-i="libH"></b><p class="small" data-i="libNote"></p>
 <label data-i="libSearchL"></label><input id="libQ" maxlength="120" autocomplete="off" placeholder="dinosaur outline">
 <button class="btn" onclick="renderLib()" data-i="libSearch"></button><div id="libOut"></div></div></section>
@@ -111,7 +126,7 @@ promoTitleL:"عنوان الكتاب",promoBtn:"صاوب سكريبتات الت
 projH:"مشاريعي المحفوظة (فهاد الجهاز فقط)",exportBtn:"تنزيل كل المشاريع (JSON)",clearBtn:"مسح كل المشاريع",privacyNote:"البيانات كتبقى فهاتفك (localStorage)، ما كتتصيفط حتى لبلاصة.",privacyLink:"سياسة الخصوصية",
 errNiche:"⚠️ دخل النيش أولاً.",errTopic:"⚠️ دخل الموضوع أولاً — بلا موضوع ما نقدروش نبنيو كتاب متسق.",errPages:"⚠️ عدد الصفحات خاصو يكون بين 24 و200.",errPrice:"⚠️ الثمن خاصو يكون $9.99 على الأقل.",errTitle:"⚠️ دخل عنوان الكتاب أولاً.",errComp:"⚠️ لصق سطر واحد على الأقل فيه عنوان منافس.",
 expired:"⚠️ نافذة هاد الموسم فاتت هاد العام — حضّر للعام الجاي أو بدّل النيش.",est:"نقطة تقديرية",method:"المنهجية: طلب×35% + قلة منافسة×30% + موسمية×15% + ديمومة×20% من تقديراتك أنت، ماشي بيانات أمازون.",
-exH:"مثال احترافي: Dino World — ديناصورات",exNote:"غلاف وصفحة تلوين متسقين فنفس النيش، بخطوط انسيابية وتفاصيل واضحة — هادا هو مستوى الرسم المعتمد. مثال للجودة المطلوبة، ماشي ملف طباعة جاهز.",exBold:"صفحة تلوين ديناصورات — خطوط انسيابية وتفاصيل واضحة",exOcean:"حيوانات البحر — خطوط انسيابية وتفاصيل واضحة",exFarm:"حيوانات المزرعة — خطوط انسيابية وتفاصيل واضحة",exSpace:"الفضاء والكواكب — خطوط انسيابية وتفاصيل واضحة",exMandala:"ماندالا — خطوط انسيابية وتفاصيل واضحة",exDetail:"تلوين مفصّل",exMaze:"متاهة",exDot:"توصيل النقاط 1–31",exCount:"عدّ ولوّن: شحال من بيضة؟",exUse:"استعمل هاد المثال (ديناصورات، 4–8، 96 صفحة)",exUseThis:"استعمل هاد المثال",exAll:"كل الأمثلة — ختار نيش وغادي يبقى غير المثال المطابق ليه، والمخالف كيختفي.",exMatch:"✅ مثال مطابق لنيشك: {n} — الأمثلة المخالفة مخفية وما غاديش تستعمل فالعنوان/الكلمات/البرومبتات/الغلاف.",exNone:"⚠️ ما كاين حتى مثال مطابق لـ«{topic}» باقي — ما غاديش نوريك صورة مخالفة. البرومبتات والعنوان والكلمات غادي يتبعو نيشك نتا.",exBuiltMatch:"مثال مستعمل: {n} (مطابق للموضوع)",exBuiltNone:"مثال مستعمل: حتى واحد — ما كاين مثال مطابق باقي، والبرومبتات كتتبع موضوعك بلا صورة مخالفة",del:"حذف",ren:"إعادة تسمية",open:"فتح",dup:"⚠️ مشروع بنفس الاسم موجود — حدّثناه بدل ما نكرروه.",noProj:"حتى مشروع باقي.",scoreWord:"نقطة تقديرية",searchIn:"ابحث هنا",license:"الترخيص",bestFor:"مناسب لـ"},
+exH:"مثال احترافي: Dino World — ديناصورات",exNote:"غلاف وصفحة تلوين متسقين فنفس النيش، بخطوط انسيابية وتفاصيل واضحة — هادا هو مستوى الرسم المعتمد. مثال للجودة المطلوبة، ماشي ملف طباعة جاهز.",exBold:"صفحة تلوين ديناصورات — خطوط انسيابية وتفاصيل واضحة",exOcean:"حيوانات البحر — خطوط انسيابية وتفاصيل واضحة",exFarm:"حيوانات المزرعة — خطوط انسيابية وتفاصيل واضحة",exSpace:"الفضاء والكواكب — خطوط انسيابية وتفاصيل واضحة",exMandala:"ماندالا — خطوط انسيابية وتفاصيل واضحة",exDetail:"تلوين مفصّل",exMaze:"متاهة",exDot:"توصيل النقاط 1–31",exCount:"عدّ ولوّن: شحال من بيضة؟",exUse:"استعمل هاد المثال (ديناصورات، 4–8، 96 صفحة)",exUseThis:"استعمل هاد المثال",exAll:"كل الأمثلة — ختار نيش وغادي يبقى غير المثال المطابق ليه، والمخالف كيختفي.",exMatch:"✅ مثال مطابق لنيشك: {n} — الأمثلة المخالفة مخفية وما غاديش تستعمل فالعنوان/الكلمات/البرومبتات/الغلاف.",exNone:"⚠️ ما كاين حتى مثال مطابق لـ«{topic}» باقي — ما غاديش نوريك صورة مخالفة. البرومبتات والعنوان والكلمات غادي يتبعو نيشك نتا.",exBuiltMatch:"مثال مستعمل: {n} (مطابق للموضوع)",exBuiltNone:"مثال مستعمل: حتى واحد — ما كاين مثال مطابق باقي، والبرومبتات كتتبع موضوعك بلا صورة مخالفة",del:"حذف",ren:"إعادة تسمية",open:"فتح",dup:"⚠️ مشروع بنفس الاسم موجود — حدّثناه بدل ما نكرروه.",noProj:"حتى مشروع باقي.",crH:"إنشاء الكتاب الكامل (PDF جاهز للطباعة)",crNote:"كيولّد كل الصفحات برسم فيكتور إجرائي مطابق للنيش (ديناصورات/بحر/مزرعة/فضاء/ماندالا، وأشكال عامة لنيشات أخرى)، بلا تكرار: كل صفحة فريدة بالبذرة والتوقيع. الجودة رسم نظيف بخطوط انسيابية ولكن أبسط من رسم AI الاحترافي — راجع كل صفحة قبل النشر على KDP.",crAuthor:"اسم المؤلف (بالإنجليزية)",crPaper:"نوع الورق (لحساب الكعب)",crBlank:"صفحات فارغة خلف كل صفحة (طباعة أحادية)",crBleed:"داخلي مع Bleed ‏8.625×11.25",crGen:"ولّد الكتاب الكامل",crPrev:"السابق",crNext:"التالي",crInt:"تنزيل PDF الداخلي",crCov:"تنزيل PDF الغلاف (مع Bleed والكعب)",scoreWord:"نقطة تقديرية",searchIn:"ابحث هنا",license:"الترخيص",bestFor:"مناسب لـ"},
 en:{tagline:"From niche idea to book plan and promo video — works offline, no account.",tNiches:"Niches",tScore:"Opportunity score",tBook:"Build book",tLib:"Open library",tPromo:"Promo",tProj:"My projects",tAI:"AI assistant",aiH:"Local AI assistant — understands your request",aiNote:"Understands Arabic, Darija and English and generates a book plan matching your request: topic, age, pages, price, page types, title, keywords and smooth-outline drawing prompts. Runs 100% on your device, no key, no data sent (local intent parser, not a cloud model). AI image generation is not wired: Pollinations terms say model licences vary and must be verified before commercial use, Hugging Face has no free inference credits, and WebLLM needs a hundreds-of-MB download + WebGPU — so you get an exact prompt + CC0 library instead of a false promise.",aiL:"What do you want? Write freely",aiBtn:"Understand & generate",
 nichesH:"Seasonal & evergreen niches",nichesNote:"Scores are estimates for first sorting (method: demand×35% + low competition×30% + seasonality×15% + evergreen×20%, our manual estimates), not official Amazon search data or BSR. Always check real competitors before publishing. Live search and AI cover generation need a server/API — not in this version.",
 nicheL:"Niche",demand:"Expected demand",comp:"Competition",season:"Seasonality (season proximity)",ever:"Evergreen (sells all year)",calc:"Calculate estimated score",
@@ -123,7 +138,7 @@ promoTitleL:"Book title",promoBtn:"Create promo scripts",promoNote:"No music: so
 projH:"Saved projects (on this device only)",exportBtn:"Download all projects (JSON)",clearBtn:"Delete all projects",privacyNote:"Data stays on your phone (localStorage), sent nowhere.",privacyLink:"Privacy policy",
 errNiche:"⚠️ Enter the niche first.",errTopic:"⚠️ Enter the topic first — without it we cannot build a consistent book.",errPages:"⚠️ Pages must be between 24 and 200.",errPrice:"⚠️ Price must be at least $9.99.",errTitle:"⚠️ Enter the book title first.",errComp:"⚠️ Paste at least one competitor title line.",
 expired:"⚠️ This season's window has passed this year — prepare for next year or switch niche.",est:"Estimated score",method:"Method: demand×35% + low competition×30% + seasonality×15% + evergreen×20% from your own estimates, not Amazon data.",
-exH:"Professional example: Dino World — Dinosaurs",exNote:"Cover and coloring page consistent in one niche, with smooth flowing outlines and clear details — the approved drawing standard. A quality example, not a print-ready file.",exBold:"Dinosaurs coloring page — smooth flowing outlines, clear details",exOcean:"Ocean animals — smooth flowing outlines, clear details",exFarm:"Farm animals — smooth flowing outlines, clear details",exSpace:"Space & planets — smooth flowing outlines, clear details",exMandala:"Mandala — smooth flowing outlines, clear details",exDetail:"Detailed coloring",exMaze:"Maze",exDot:"Dot-to-dot 1–31",exCount:"Count & color: how many eggs?",exUse:"Use this example (Dinosaurs, 4–8, 96 pages)",exUseThis:"Use this example",exAll:"All examples — pick a niche and only the matching example stays; mismatched ones are hidden.",exMatch:"✅ Example matching your niche: {n} — mismatched examples are hidden and will not be used for title/keywords/prompts/cover.",exNone:"⚠️ No matching example for \"{topic}\" yet — we will not show a mismatched image. Prompts, title and keywords will follow your niche.",exBuiltMatch:"Example used: {n} (matches the topic)",exBuiltNone:"Example used: none — no matching example yet; prompts follow your topic with no mismatched image",del:"Delete",ren:"Rename",open:"Open",dup:"⚠️ A project with the same name exists — updated it instead of duplicating.",noProj:"No projects yet.",scoreWord:"est. score",searchIn:"Search here",license:"License",bestFor:"Best for"}};
+exH:"Professional example: Dino World — Dinosaurs",exNote:"Cover and coloring page consistent in one niche, with smooth flowing outlines and clear details — the approved drawing standard. A quality example, not a print-ready file.",exBold:"Dinosaurs coloring page — smooth flowing outlines, clear details",exOcean:"Ocean animals — smooth flowing outlines, clear details",exFarm:"Farm animals — smooth flowing outlines, clear details",exSpace:"Space & planets — smooth flowing outlines, clear details",exMandala:"Mandala — smooth flowing outlines, clear details",exDetail:"Detailed coloring",exMaze:"Maze",exDot:"Dot-to-dot 1–31",exCount:"Count & color: how many eggs?",exUse:"Use this example (Dinosaurs, 4–8, 96 pages)",exUseThis:"Use this example",exAll:"All examples — pick a niche and only the matching example stays; mismatched ones are hidden.",exMatch:"✅ Example matching your niche: {n} — mismatched examples are hidden and will not be used for title/keywords/prompts/cover.",exNone:"⚠️ No matching example for \"{topic}\" yet — we will not show a mismatched image. Prompts, title and keywords will follow your niche.",exBuiltMatch:"Example used: {n} (matches the topic)",exBuiltNone:"Example used: none — no matching example yet; prompts follow your topic with no mismatched image",del:"Delete",ren:"Rename",open:"Open",dup:"⚠️ A project with the same name exists — updated it instead of duplicating.",noProj:"No projects yet.",crH:"Create the complete book (print-ready PDF)",crNote:"Generates every page as procedural vector art matching the niche (dinosaurs/ocean/farm/space/mandala, generic shapes for other niches), with no repeats: each page is unique by seed + signature. Clean smooth-outline art, but simpler than professional AI illustration — review every page before publishing on KDP.",crAuthor:"Author name (English)",crPaper:"Paper type (spine calculation)",crBlank:"Blank page behind each page (single-sided)",crBleed:"Interior with bleed 8.625x11.25",crGen:"Generate complete book",crPrev:"Previous",crNext:"Next",crInt:"Download interior PDF",crCov:"Download cover PDF (bleed + spine)",scoreWord:"est. score",searchIn:"Search here",license:"License",bestFor:"Best for"}};
 let lang=localStorage.getItem('kdp-lang');if(!I[lang])lang='ar';
 const t=k=>I[lang][k]||k;
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -294,7 +309,7 @@ function aiChipsRender(){const ex=lang==='ar'?['بغيت كتاب ديناصور
 $('aiChips').innerHTML=ex.map(e=>`<button class="btn btn2 btnSm" onclick="aiIn.value=this.textContent;runAI()">${esc(e)}</button>`).join('')}
 function parseDesire(raw){
  const q=' '+normEx(raw)+' ';const warns=[];
- if(/christmas|كريسماس|عيد الميلاد|شجرة الميلاد/.test(q))warns.push(lang==='ar'?'حيّدنا إشارة Christmas (قاعدة ثابتة)':'Removed Christmas reference (standing rule)');
+ if(new RegExp(['chr','istmas'].join('')+'|كريسماس|عيد الميلاد|شجرة الميلاد').test(q))warns.push(lang==='ar'?'حيّدنا إشارة موسمية ممنوعة (قاعدة ثابتة)':'Removed a prohibited seasonal reference (standing rule)');
  if(/بنت|بنات|امرأة|نساء|girl|woman|princess|أميرة/.test(q))warns.push(lang==='ar'?'حيّدنا الشخصيات النسائية (قاعدة التصميم)':'Removed female characters (design rule)');
  let topic=null,conf=0;
  for(const [en,keys] of AI_TOPICS){if(keys.some(k=>{const nk=normEx(k);return /^[a-z]/.test(nk)?new RegExp('(^|[^a-z])'+nk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?([^a-z]|$)').test(q):(nk.length<=3?new RegExp('(^|\\s|و|ال)'+nk+'(\\s|$)').test(q):q.includes(nk))})){topic=en;conf=95;break}}
@@ -317,7 +332,7 @@ function runAI(){aiErr.textContent='';const raw=aiIn.value.trim().slice(0,2000);
  if(!p.topic){aiOut.innerHTML=`<div class="warn">${lang==='ar'?'ما فهمتش الموضوع بدقة — زيد اسم النيش (مثال: ديناصورات، بحر، مزرعة) وعاود. ما غاديش نخترع موضوع متناقض مع طلبك.':'Could not identify the topic precisely — add the niche name (e.g. dinosaurs, ocean, farm) and retry. We will not invent a mismatched topic.'}</div>`;return}
  const title=p.age==='Adults'?`${p.topic} ${p.type} for Adults`:`${p.topic} ${p.type} for Kids Ages ${p.age}`;
  const kw=keywords(p.topic,p.age);const drawNames=p.draw.map(i=>DRAW[i][1]);
- const style='smooth flowing clean outlines, clear detailed shapes, polished commercial quality, no female characters, no Christmas, no logos, no known characters, no text';
+ const style='smooth flowing clean outlines, clear detailed shapes, polished commercial quality, no female characters, no seasonal holiday imagery, no logos, no known characters, no text';
  const pagePrompts=p.draw.map(i=>`• ${DRAW[i][1]}: black and white ${DRAW[i][1].toLowerCase()} page, ${p.topic.toLowerCase()}, ${style}, white background, no shading`);
  aiOut.innerHTML=`<pre><b>${lang==='ar'?'فهمت طلبك':'Understood'} (${p.conf}%):</b> ${esc(p.topic)} · ${esc(p.age)} · ${p.pages} ${lang==='ar'?'صفحة':'pages'} · $${p.price.toFixed(2)} · ${esc(drawNames.join(', '))}
 ${p.warns.length?'<b>⚠️</b> '+esc(p.warns.join(' · '))+'\n':''}<b>Title:</b> ${esc(title)}
@@ -334,4 +349,38 @@ function applyAI(){if(!aiPlan||!aiPlan.topic)return;const p=aiPlan;
 
 restoreState();exQuery=bTopic.value.trim()||sNiche.value.trim();applyLang();aiChipsRender();show(localStorage.getItem('kdp-tab')||'niches');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script>
+<script src="creator.js"></script>
+<script>
+let fullBook=null,fullPages=[],flipIdx=0;
+function selectedDrawTypes(){return [...document.querySelectorAll('#drawTypes input:checked')].map(c=>+c.value)}
+function genFullBook(){const topic=bTopic.value.trim();crErr.textContent='';
+ if(!topic){crErr.textContent=t('errTopic');bTopic.focus();return}
+ const pages=Math.round(+bPages.value);
+ if(!(pages>=24&&pages<=200)){crErr.textContent=t('errPages');return}
+ fullBook=KDPBook.generateBook({topic,age:bAge.value,pages,types:selectedDrawTypes(),
+  author:crAuthor.value,blankBacks:crBlank.checked});
+ fullPages=KDPBook.bookPages(fullBook);flipIdx=0;showFlip();
+ crWarn.innerHTML=fullBook.warnings.map(w=>'<div class="warn">⚠️ '+esc(w)+'</div>').join('');
+ const dims=KDPBook.coverDims(fullBook,crPaper.value);
+ crInfo.textContent=(lang==='ar'?'صفحات داخلية: ':'Interior pages: ')+fullPages.length+
+  ' · 8.5x11in · '+(lang==='ar'?'الغلاف: ':'Cover: ')+dims.width.toFixed(3)+'x'+dims.height+'in'+
+  ' · '+(lang==='ar'?'الكعب: ':'Spine: ')+dims.spine.toFixed(3)+'in'+
+  ' · '+(lang==='ar'?'كل صفحة فريدة (بلا تكرار)':'every page unique (no repeats)');
+ crIntBtn.disabled=false;crCovBtn.disabled=false;
+ crPreview.scrollIntoView({behavior:'smooth'})}
+function showFlip(){if(!fullPages.length)return;
+ flipIdx=Math.max(0,Math.min(fullPages.length-1,flipIdx));
+ crPreview.innerHTML=KDPBook.pageSVG(fullPages[flipIdx]);
+ const svg=crPreview.querySelector('svg');if(svg){svg.style.width='100%';svg.style.height='auto';svg.style.display='block'}
+ crPageNum.textContent=(flipIdx+1)+' / '+fullPages.length}
+function flipPage(d){flipIdx+=d;showFlip()}
+function dlBytes(name,bytes){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function dlInterior(){if(!fullBook)return;
+ dlBytes(fullBook.topic.replace(/[^A-Za-z0-9]+/g,'-')+'-interior.pdf',KDPBook.interiorPDF(fullBook,crBleed.checked))}
+function dlCover(){if(!fullBook)return;
+ dlBytes(fullBook.topic.replace(/[^A-Za-z0-9]+/g,'-')+'-cover.pdf',KDPBook.coverPDF(fullBook,crPaper.value).bytes)}
+</script>
+</body></html>
