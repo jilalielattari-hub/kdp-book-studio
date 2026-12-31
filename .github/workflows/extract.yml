@@ -1,0 +1,30 @@
+name: Extract PWA
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip contents to repository root
+        run: |
+          set -e
+          rm -rf /tmp/pwa && mkdir -p /tmp/pwa
+          unzip -o kdp-book-studio-play.zip -d /tmp/pwa
+          find /tmp/pwa -type f | sort
+          SRC=/tmp/pwa
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/pwa -name index.html | head -n 1)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          cp -a "$SRC"/. .
+          rm -f kdp-book-studio-play.zip
+          test -f index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy KDP Book Studio PWA files" || echo "Nothing to commit"
+          git push
